@@ -1,0 +1,13 @@
+Name: novatask
+Host: 0.0.0.0
+Port: 8888
+
+Auth: # js-sdk鉴权相关配置
+  AccessSecret: "ac2d27613e131be6286c0eb1713929dd" # 鉴权token密钥
+  AccessExpire: 168h # 鉴权token过期时间
+
+MySql: # mysql相关配置
+  Addr: "127.0.0.1:3306" # mysql地址
+  User: "root" # mysql用户
+  Password: "123456" # mysql密码
+  Database: "nova_home" # 数据库名
