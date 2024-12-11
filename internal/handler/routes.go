@@ -22,6 +22,12 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 				Handler: task.GetTaskRewardHandler(serverCtx),
 			},
 			{
+				// 校验任务结果
+				Method:  http.MethodGet,
+				Path:    "/task/:id",
+				Handler: task.VerifyTaskResultHandler(serverCtx),
+			},
+			{
 				// 获取任务列表
 				Method:  http.MethodGet,
 				Path:    "/tasks",

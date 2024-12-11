@@ -2,6 +2,8 @@ package task
 
 import (
 	"context"
+	"github.com/spf13/cast"
+	"nova_task/internal/model"
 	"nova_task/internal/pkg/errs"
 	"time"
 
@@ -27,6 +29,8 @@ func NewGetTaskListLogic(ctx context.Context, svcCtx *svc.ServiceContext) *GetTa
 }
 
 func (l *GetTaskListLogic) GetTaskList(req *types.GetTaskListReq) (*types.GetTaskListResp, error) {
+	uid := cast.ToInt(l.ctx.Value("uid"))
+
 	tasks, err := l.svcCtx.TaskModel.FindTasksByCommunity(l.ctx, req.CommunityId)
 	if err != nil {
 		l.Errorw("get task list failed", logx.Field("err", err), logx.Field("communityId", req.CommunityId))
@@ -35,6 +39,15 @@ func (l *GetTaskListLogic) GetTaskList(req *types.GetTaskListReq) (*types.GetTas
 
 	resp := &types.GetTaskListResp{}
 	for _, t := range tasks {
+		taskSeq := 0
+		if t.Type == model.TASKTYPE_DAILY_PAY {
+			taskSeq = cast.ToInt(time.Now().Format("20060102"))
+		}
+		var finishState int8
+		tp, err := l.svcCtx.TaskProgressModel.FindOneByUidTaskIdTaskSeq(l.ctx, uid, t.CommunityId, taskSeq)
+		if err == nil {
+			finishState = tp.Stage
+		}
 		resp.Tasks = append(resp.Tasks, types.Task{
 			Id:          t.Id,
 			Title:       t.Title,
@@ -43,9 +56,11 @@ func (l *GetTaskListLogic) GetTaskList(req *types.GetTaskListReq) (*types.GetTas
 			Points:      t.Points,
 			ButtonText:  t.ButtonText,
 			Type:        t.Type,
+			Url:         t.Url,
 			StartAt:     t.StartAt.Time.Format(time.DateTime),
 			EndAt:       t.EndAt.Time.Format(time.DateTime),
 			Status:      t.Status,
+			FinishState: finishState,
 		})
 	}
 

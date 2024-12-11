@@ -70,37 +70,37 @@ func (b *TokenBuilder) ParseUidFromToken(tokenStr string) (string, string, strin
 	return appid, userId, tgId, expiredAt, nil
 }
 
-//// ParseUid 解析出uid
-//func (b *TokenBuilder) ParseUid(r *http.Request) (string, error) {
-//	parser := token.NewTokenParser()
-//	tok, err := parser.ParseToken(r, b.config.AccessSecret, "")
-//	if err != nil {
-//		return "", err
-//	}
-//	if !tok.Valid {
-//		return "", errors.New("token is invalid")
-//	}
-//	if claims, ok := tok.Claims.(jwt.MapClaims); ok {
-//		if uid, ok := claims["uid"]; ok {
-//			return cast.ToString(uid), nil
-//		}
-//	}
-//	return "", errors.New("token not exist uid")
-//}
+// ParseUid 解析出uid
+func (b *TokenBuilder) ParseUid(r *http.Request) (string, error) {
+	parser := token.NewTokenParser()
+	tok, err := parser.ParseToken(r, b.config.AccessSecret, "")
+	if err != nil {
+		return "", err
+	}
+	if !tok.Valid {
+		return "", errors.New("token is invalid")
+	}
+	if claims, ok := tok.Claims.(jwt.MapClaims); ok {
+		if uid, ok := claims["uid"]; ok {
+			return cast.ToString(uid), nil
+		}
+	}
+	return "", errors.New("token not exist uid")
+}
 
-//func ParseUid(r *http.Request, accessSecret string) (string, error) {
-//	parser := token.NewTokenParser()
-//	tok, err := parser.ParseToken(r, accessSecret, "")
-//	if err != nil {
-//		return "", err
-//	}
-//	if !tok.Valid {
-//		return "", errors.New("token is invalid")
-//	}
-//	if claims, ok := tok.Claims.(jwt.MapClaims); ok {
-//		if uid, ok := claims["uid"]; ok {
-//			return cast.ToString(uid), nil
-//		}
-//	}
-//	return "", errors.New("token not exist uid")
-//}
+func ParseUid(r *http.Request, accessSecret string) (string, error) {
+	parser := token.NewTokenParser()
+	tok, err := parser.ParseToken(r, accessSecret, "")
+	if err != nil {
+		return "", err
+	}
+	if !tok.Valid {
+		return "", errors.New("token is invalid")
+	}
+	if claims, ok := tok.Claims.(jwt.MapClaims); ok {
+		if uid, ok := claims["uid"]; ok {
+			return cast.ToString(uid), nil
+		}
+	}
+	return "", errors.New("token not exist uid")
+}

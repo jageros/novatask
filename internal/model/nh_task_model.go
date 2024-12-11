@@ -9,6 +9,20 @@ import (
 
 var _ NhTaskModel = (*customNhTaskModel)(nil)
 
+const (
+	// 0=follow_twitter,1=bind_twitter,2=cast_twitter,3=publish_twitter,4=repost_twitter,5=watch_youtube,6=follow_youtube,7=bind_discord,8=join_telegram,9=daily_pay
+	TASKTYPE_FOLLOW_TWITTER  = 0
+	TASKTYPE_BIND_TWITTER    = 1
+	TASKTYPE_CAST_TWITTER    = 2
+	TASKTYPE_PUBLISH_TWITTER = 3
+	TASKTYPE_REPOST_TWITTER  = 4
+	TASKTYPE_WATCH_YOUTUBE   = 5
+	TASKTYPE_FOLLOW_YOUTUBE  = 6
+	TASKTYPE_BIND_DISCORD    = 7
+	TASKTYPE_JOIN_TELEGRAM   = 8
+	TASKTYPE_DAILY_PAY       = 9
+)
+
 type (
 	// NhTaskModel is an interface to be customized, add more methods here,
 	// and implement the added methods in customNhTaskModel.

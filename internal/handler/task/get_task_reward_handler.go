@@ -12,7 +12,7 @@ import (
 // 领取任务奖励
 func GetTaskRewardHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
-		var req types.GetTaskRewardReq
+		var req types.TaskIdPath
 		if err := httpx.Parse(r, &req); err != nil {
 			httpx.ErrorCtx(r.Context(), w, err)
 			return

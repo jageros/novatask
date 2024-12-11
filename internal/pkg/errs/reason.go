@@ -25,6 +25,9 @@ const (
 	ErrInvoiceHasPaid    Reason = 10004 // 订单已支付
 	ErrInvalidAppId      Reason = 10005 // 应用id无效
 	ErrUserNotHasInviter Reason = 10006 // 用户没有邀请人
+	ErrTaskNotFound      Reason = 10007 // 任务不存在
+	ErrTaskAlreadyReward Reason = 10008 // 任务已领取
+	ErrTaskNotFinished   Reason = 10009 // 任务未完成
 
 	// ========= admin 业务相关错误码： 30000~39999 =========
 	ErrUnknownAdminError Reason = 30000 // 未知的admin错误
