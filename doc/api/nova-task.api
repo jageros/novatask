@@ -1,7 +1,7 @@
 syntax = "v1"
 
 @server (
-	prefix: /api/task/v1
+	prefix: /gapi/task/v1
 	group:  task
 	jwt:    Auth
 )

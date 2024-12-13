@@ -15,7 +15,7 @@
     "application/json"
   ],
   "paths": {
-    "/api/task/v1/reward/{id}": {
+    "/gapi/task/v1/reward/{id}": {
       "get": {
         "summary": "领取任务奖励",
         "operationId": "GetTaskReward",
@@ -45,7 +45,7 @@
         ]
       }
     },
-    "/api/task/v1/task/{id}": {
+    "/gapi/task/v1/task/{id}": {
       "get": {
         "summary": "校验任务结果",
         "operationId": "VerifyTaskResult",
@@ -75,7 +75,7 @@
         ]
       }
     },
-    "/api/task/v1/tasks": {
+    "/gapi/task/v1/tasks": {
       "get": {
         "summary": "获取任务列表",
         "operationId": "GetTaskList",
