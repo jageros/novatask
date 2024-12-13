@@ -38,7 +38,7 @@ type (
 )
 
 func (m *customNhTaskModel) FindTasksByCommunity(ctx context.Context, communityId uint) ([]*NhTask, error) {
-	query := fmt.Sprintf("select %s from %s where community_id = ?", nhTaskRows, m.table)
+	query := fmt.Sprintf("select %s from %s where community_id = 0 or community_id = ?", nhTaskRows, m.table)
 	var tasks []*NhTask
 	err := m.conn.QueryRowsCtx(ctx, &tasks, query, communityId)
 	if err != nil && !errors.Is(err, sqlx.ErrNotFound) {

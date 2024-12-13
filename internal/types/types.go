@@ -4,7 +4,7 @@
 package types
 
 type GetTaskListReq struct {
-	CommunityId uint `form:"community_id"`
+	CommunityId uint `form:"community_id,optional"` // 所属社区ID
 }
 
 type GetTaskListResp struct {
@@ -12,29 +12,29 @@ type GetTaskListResp struct {
 }
 
 type GetTaskRewardResp struct {
-	Points int `json:"points"`
+	Points int `json:"points"` // 积分
 }
 
 type Task struct {
-	Id          uint   `json:"id"`
-	CommunityId uint   `json:"community_id"`
-	Title       string `json:"title"`
-	SubTitle    string `json:"sub_title"`
-	Description string `json:"description"`
-	Points      int    `json:"points"`
-	ButtonText  string `json:"button_text"`
-	Type        int8   `json:"type"`
-	Url         string `json:"url"`
-	Status      int8   `json:"status"`
-	StartAt     string `json:"start_at"`
-	EndAt       string `json:"end_at"`
+	Id          uint   `json:"id"`           // 任务ID
+	CommunityId uint   `json:"community_id"` // 所属社区ID
+	Title       string `json:"title"`        // 任务标题
+	SubTitle    string `json:"sub_title"`    // 副标题
+	Description string `json:"description"`  // 任务描述
+	Points      int    `json:"points"`       // 任务积分
+	ButtonText  string `json:"button_text"`  // 按钮文字
+	Type        int8   `json:"type"`         // 任务类型: 0=follow_twitter,1=bind_twitter,2=cast_twitter,3=publish_twitter,4=repost_twitter,5=watch_youtube,6=follow_youtube,7=bind_discord,8=join_telegram,9=daily_pay
+	Url         string `json:"url"`          // 跳转链接
+	Status      int8   `json:"status"`       // 任务状态: 0=不启用，1=启用
+	StartAt     string `json:"start_at"`     // 开始时间
+	EndAt       string `json:"end_at"`       // 结束时间
 	FinishState int8   `json:"finish_state"` // 0:未完成 1:待校验 2:已完成未领取 3:已领取
 }
 
 type TaskIdPath struct {
-	ID uint `path:"id"`
+	ID uint `path:"id"` // 任务ID
 }
 
 type VerifyTaskResultResp struct {
-	Finish bool `json:"finish"`
+	Finish bool `json:"finish"` // 是否完成
 }

@@ -14,7 +14,7 @@ type (
 	// and implement the added methods in customNhTaskAssetModel.
 	NhTaskAssetModel interface {
 		nhTaskAssetModel
-		withSession(session sqlx.Session) NhTaskAssetModel
+		WithSession(session sqlx.Session) NhTaskAssetModel
 		AddUserPoint(ctx context.Context, uid int, points int) error
 	}
 
@@ -30,7 +30,7 @@ func NewNhTaskAssetModel(conn sqlx.SqlConn) NhTaskAssetModel {
 	}
 }
 
-func (m *customNhTaskAssetModel) withSession(session sqlx.Session) NhTaskAssetModel {
+func (m *customNhTaskAssetModel) WithSession(session sqlx.Session) NhTaskAssetModel {
 	return NewNhTaskAssetModel(sqlx.NewSqlConnFromSession(session))
 }
 

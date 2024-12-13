@@ -1,13 +1,20 @@
 Name: novatask
 Host: 0.0.0.0
-Port: 8888
+Port: 443
+CertFile: "etc/cert/saas.crt"
+KeyFile: "etc/cert/saas.key"
 
 Auth: # js-sdk鉴权相关配置
-  AccessSecret: "ac2d27613e131be6286c0eb1713929dd" # 鉴权token密钥
+  AccessSecret: "Mj2G%szYe&$MP@ytNv8JktQN1n5^cPq%" # 鉴权token密钥
   AccessExpire: 168h # 鉴权token过期时间
 
 MySql: # mysql相关配置
-  Addr: "127.0.0.1:3306" # mysql地址
-  User: "root" # mysql用户
-  Password: "123456" # mysql密码
+  Addr: "192.168.2.108:3306" # mysql地址
+  User: "huangjie" # mysql用户
+  Password: "jMDqPQM^a6hsAR" # mysql密码
   Database: "nova_home" # 数据库名
+
+Earn:
+  ClientId: "4d6269e3-8aac-4550-acf9-dc891caf20a8"
+  ClientSecret: "GJpQ4TmX4p2VMY7U3XtExZQKYfibMv24"
+  GameId: "c0deda99-bb15-47a2-a3be-f1fe2983cde2"

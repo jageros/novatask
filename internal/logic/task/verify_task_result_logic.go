@@ -28,7 +28,7 @@ func NewVerifyTaskResultLogic(ctx context.Context, svcCtx *svc.ServiceContext) *
 }
 
 func (l *VerifyTaskResultLogic) VerifyTaskResult(req *types.TaskIdPath) (*types.VerifyTaskResultResp, error) {
-	uid := cast.ToInt(l.ctx.Value("uid"))
+	uid := cast.ToStringMapInt(l.ctx.Value("data"))["id"]
 	task, err := l.svcCtx.TaskModel.FindOne(l.ctx, req.ID)
 	if err != nil {
 		if errors.Is(err, model.ErrNotFound) {
@@ -59,6 +59,17 @@ func (l *VerifyTaskResultLogic) VerifyTaskResult(req *types.TaskIdPath) (*types.
 	// todo: 校验用户是否完成该任务
 	switch task.Type {
 	case model.TASKTYPE_BIND_TWITTER:
+		tw, err := l.svcCtx.TwitterModel.FindOneByUid(l.ctx, uint(uid))
+		if err != nil {
+			if !errors.Is(err, model.ErrNotFound) {
+				return nil, errs.InternalServer(errs.ErrDatabaseOperate, err)
+			}
+			return &types.VerifyTaskResultResp{Finish: false}, nil
+		}
+		if tw.TwitterId == "" {
+			return &types.VerifyTaskResultResp{Finish: false}, nil
+		}
+
 	case model.TASKTYPE_BIND_DISCORD:
 	case model.TASKTYPE_DAILY_PAY:
 	default:

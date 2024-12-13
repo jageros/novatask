@@ -17,7 +17,7 @@ type (
 	// and implement the added methods in customNhTaskProgressModel.
 	NhTaskProgressModel interface {
 		nhTaskProgressModel
-		withSession(session sqlx.Session) NhTaskProgressModel
+		WithSession(session sqlx.Session) NhTaskProgressModel
 	}
 
 	customNhTaskProgressModel struct {
@@ -32,6 +32,6 @@ func NewNhTaskProgressModel(conn sqlx.SqlConn) NhTaskProgressModel {
 	}
 }
 
-func (m *customNhTaskProgressModel) withSession(session sqlx.Session) NhTaskProgressModel {
+func (m *customNhTaskProgressModel) WithSession(session sqlx.Session) NhTaskProgressModel {
 	return NewNhTaskProgressModel(sqlx.NewSqlConnFromSession(session))
 }
