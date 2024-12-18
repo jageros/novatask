@@ -16,6 +16,18 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 	server.AddRoutes(
 		[]rest.Route{
 			{
+				// 获取任务列表
+				Method:  http.MethodGet,
+				Path:    "/tasks",
+				Handler: task.GetTaskListHandler(serverCtx),
+			},
+		},
+		rest.WithPrefix("/gapi/task/v1"),
+	)
+
+	server.AddRoutes(
+		[]rest.Route{
+			{
 				// 领取任务奖励
 				Method:  http.MethodGet,
 				Path:    "/reward/:id",
@@ -26,12 +38,6 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 				Method:  http.MethodGet,
 				Path:    "/task/:id",
 				Handler: task.VerifyTaskResultHandler(serverCtx),
-			},
-			{
-				// 获取任务列表
-				Method:  http.MethodGet,
-				Path:    "/tasks",
-				Handler: task.GetTaskListHandler(serverCtx),
 			},
 		},
 		rest.WithJwt(serverCtx.Config.Auth.AccessSecret),

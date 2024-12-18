@@ -3,13 +3,19 @@ syntax = "v1"
 @server (
 	prefix: /gapi/task/v1
 	group:  task
-	jwt:    Auth
 )
 service novatask {
 	@doc "获取任务列表"
 	@handler GetTaskList
 	get /tasks (GetTaskListReq) returns (GetTaskListResp)
+}
 
+@server (
+	prefix: /gapi/task/v1
+	group:  task
+	jwt:    Auth
+)
+service novatask {
 	@doc "校验任务结果"
 	@handler VerifyTaskResult
 	get /task/:id (TaskIdPath) returns (VerifyTaskResultResp)
