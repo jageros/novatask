@@ -3,6 +3,19 @@
 
 package types
 
+type Community struct {
+	Id          uint   `json:"id"`          // 社区ID
+	Title       string `json:"title"`       // 社区标题
+	Logo        string `json:"logo"`        // 社区图标
+	Description string `json:"description"` // 社区描述
+	StartAt     int64  `json:"start_at"`    // 开始时间
+	EndAt       int64  `json:"end_at"`      // 结束时间
+}
+
+type GetCommunityListResp struct {
+	CommunityList []Community `json:"community_list"` // 社区列表
+}
+
 type GetTaskListReq struct {
 	CommunityId uint `form:"community_id,optional"` // 所属社区ID
 }
@@ -16,23 +29,31 @@ type GetTaskRewardResp struct {
 }
 
 type Task struct {
-	Id          uint   `json:"id"`           // 任务ID
-	CommunityId uint   `json:"community_id"` // 所属社区ID
-	Title       string `json:"title"`        // 任务标题
-	SubTitle    string `json:"sub_title"`    // 副标题
-	Description string `json:"description"`  // 任务描述
-	Points      int    `json:"points"`       // 任务积分
-	ButtonText  string `json:"button_text"`  // 按钮文字
-	Type        int8   `json:"type"`         // 任务类型: 0=follow_twitter,1=bind_twitter,2=cast_twitter,3=publish_twitter,4=repost_twitter,5=watch_youtube,6=follow_youtube,7=bind_discord,8=join_telegram,9=daily_pay
-	Url         string `json:"url"`          // 跳转链接
-	Status      int8   `json:"status"`       // 任务状态: 0=不启用，1=启用
-	StartAt     string `json:"start_at"`     // 开始时间
-	EndAt       string `json:"end_at"`       // 结束时间
-	FinishState int8   `json:"finish_state"` // 0:未完成 1:待校验 2:已完成未领取 3:已领取
+	Id             uint   `json:"id"`               // 任务ID
+	CommunityId    uint   `json:"community_id"`     // 所属社区ID
+	Title          string `json:"title"`            // 任务标题
+	SubTitle       string `json:"sub_title"`        // 副标题
+	Description    string `json:"description"`      // 任务描述
+	Points         int    `json:"points"`           // 任务积分
+	ButtonText     string `json:"button_text"`      // 按钮文字
+	Params         string `json:"params"`           // 参数
+	Type           int8   `json:"type"`             // 任务类型: 0=follow_twitter,1=bind_twitter,2=cast_twitter,3=publish_twitter,4=repost_twitter,5=watch_youtube,6=follow_youtube,7=bind_discord,8=join_telegram,9=daily_pay,10=invite_user
+	Url            string `json:"url"`              // 跳转链接
+	Sort           int    `json:"sort"`             // 排序
+	StartAt        string `json:"start_at"`         // 开始时间
+	EndAt          string `json:"end_at"`           // 结束时间
+	HasFinishCount int    `json:"has_finish_count"` // 当前完成进度
+	TotalCount     int    `json:"total_count"`      // 总进度
+	FinishState    int8   `json:"finish_state"`     // 0:未完成 1:待校验 2:已完成未领取 3:已领取
 }
 
 type TaskIdPath struct {
 	ID uint `path:"id"` // 任务ID
+}
+
+type VerifyTaskResultReq struct {
+	ID     uint   `form:"id"`              // 任务ID
+	Params string `form:"params,optional"` // 额外的参数
 }
 
 type VerifyTaskResultResp struct {

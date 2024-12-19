@@ -12,7 +12,7 @@ import (
 // 校验任务结果
 func VerifyTaskResultHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
-		var req types.TaskIdPath
+		var req types.VerifyTaskResultReq
 		if err := httpx.Parse(r, &req); err != nil {
 			httpx.ErrorCtx(r.Context(), w, err)
 			return

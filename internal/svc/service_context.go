@@ -9,27 +9,38 @@ import (
 )
 
 type ServiceContext struct {
-	Config               config.Config
+	Config config.Config
+
 	TaskModel            model.NhTaskModel
 	TaskAssetModel       model.NhTaskAssetModel
 	TaskAssetRecordModel model.NhTaskAssetRecordModel
 	TaskProgressModel    model.NhTaskProgressModel
 	TwitterModel         model.NhTwitterModel
-	Earn                 *ea.Client
-	DBConn               sqlx.SqlConn
+	PromoteBindModel     model.NhPromoteBindModel
+	TouristBindModel     model.NhTouristBindModel
+	CommunityModel       model.NhTaskCommunityModel
+	UserModel            model.NhUserModel
+
+	Earn   *ea.Client
+	DBConn sqlx.SqlConn
 }
 
 func NewServiceContext(c config.Config) *ServiceContext {
 	dbConn := c.MySql.Conn()
 	return &ServiceContext{
-		Config:               c,
+		Config: c,
+
 		TaskModel:            model.NewNhTaskModel(dbConn),
 		TaskAssetModel:       model.NewNhTaskAssetModel(dbConn),
 		TaskAssetRecordModel: model.NewNhTaskAssetRecordModel(dbConn),
 		TaskProgressModel:    model.NewNhTaskProgressModel(dbConn),
 		TwitterModel:         model.NewNhTwitterModel(dbConn),
-		Earn:                 c.Earn.BuildEarnClient(),
-		DBConn:               dbConn,
+		PromoteBindModel:     model.NewNhPromoteBindModel(dbConn),
+		CommunityModel:       model.NewNhTaskCommunityModel(dbConn),
+		UserModel:            model.NewNhUserModel(dbConn),
+
+		Earn:   c.Earn.BuildEarnClient(),
+		DBConn: dbConn,
 	}
 }
 
