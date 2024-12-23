@@ -31,7 +31,12 @@ func NewJob(svcCtx *svc.ServiceContext) *Job {
 	c := cron.New()
 	for _, cr := range cronList {
 		if cs, ok := cr.(Spec); ok {
-			_, err = c.AddJob(cs.Spec(), cr)
+			spec := cs.Spec()
+			if spec == "" {
+				logx.Errorw("cron job spec is empty")
+				continue
+			}
+			_, err = c.AddJob(spec, cr)
 			logx.Must(err)
 			continue
 		}

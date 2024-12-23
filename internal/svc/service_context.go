@@ -11,17 +11,19 @@ import (
 type ServiceContext struct {
 	Config config.Config
 
-	TaskModel            model.NhTaskModel
-	TaskAssetModel       model.NhTaskAssetModel
-	TaskAssetRecordModel model.NhTaskAssetRecordModel
-	TaskProgressModel    model.NhTaskProgressModel
-	TwitterModel         model.NhTwitterModel
-	PromoteBindModel     model.NhPromoteBindModel
-	TouristBindModel     model.NhTouristBindModel
-	CommunityModel       model.NhTaskCommunityModel
-	UserModel            model.NhUserModel
-	WalletModel          model.NhWalletModel
-	ConfigModel          model.NhSystemConfigModel
+	TaskModel               model.NhTaskModel
+	TaskAssetModel          model.NhTaskAssetModel
+	TaskAssetRecordModel    model.NhTaskAssetRecordModel
+	TaskProgressModel       model.NhTaskProgressModel
+	TwitterModel            model.NhTwitterModel
+	PromoteBindModel        model.NhPromoteBindModel
+	TouristBindModel        model.NhTouristBindModel
+	CommunityModel          model.NhTaskCommunityModel
+	UserModel               model.NhUserModel
+	WalletModel             model.NhWalletModel
+	ConfigModel             model.NhSystemConfigModel
+	NftHolderModel          model.NhNftHolderModel
+	NftHolderChangeLogModel model.NhNftHolderChangeLogModel
 
 	Earn   *ea.Client
 	DBConn sqlx.SqlConn
@@ -32,17 +34,19 @@ func NewServiceContext(c config.Config) *ServiceContext {
 	return &ServiceContext{
 		Config: c,
 
-		TaskModel:            model.NewNhTaskModel(dbConn),
-		TaskAssetModel:       model.NewNhTaskAssetModel(dbConn),
-		TaskAssetRecordModel: model.NewNhTaskAssetRecordModel(dbConn),
-		TaskProgressModel:    model.NewNhTaskProgressModel(dbConn),
-		TwitterModel:         model.NewNhTwitterModel(dbConn),
-		PromoteBindModel:     model.NewNhPromoteBindModel(dbConn),
-		CommunityModel:       model.NewNhTaskCommunityModel(dbConn),
-		UserModel:            model.NewNhUserModel(dbConn),
-		TouristBindModel:     model.NewNhTouristBindModel(dbConn),
-		WalletModel:          model.NewNhWalletModel(dbConn),
-		ConfigModel:          model.NewNhSystemConfigModel(dbConn, c.Cache),
+		TaskModel:               model.NewNhTaskModel(dbConn),
+		TaskAssetModel:          model.NewNhTaskAssetModel(dbConn),
+		TaskAssetRecordModel:    model.NewNhTaskAssetRecordModel(dbConn),
+		TaskProgressModel:       model.NewNhTaskProgressModel(dbConn),
+		TwitterModel:            model.NewNhTwitterModel(dbConn),
+		PromoteBindModel:        model.NewNhPromoteBindModel(dbConn),
+		CommunityModel:          model.NewNhTaskCommunityModel(dbConn),
+		UserModel:               model.NewNhUserModel(dbConn),
+		TouristBindModel:        model.NewNhTouristBindModel(dbConn),
+		WalletModel:             model.NewNhWalletModel(dbConn),
+		ConfigModel:             model.NewNhSystemConfigModel(dbConn, c.Cache),
+		NftHolderModel:          model.NewNhNftHolderModel(dbConn),
+		NftHolderChangeLogModel: model.NewNhNftHolderChangeLogModel(dbConn),
 
 		Earn:   c.Earn.BuildEarnClient(),
 		DBConn: dbConn,

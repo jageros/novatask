@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"github.com/zeromicro/go-zero/core/stores/sqlx"
+	"nova_task/internal/pkg/aptos"
 )
 
 var _ NhWalletModel = (*customNhWalletModel)(nil)
@@ -14,7 +15,7 @@ type (
 	NhWalletModel interface {
 		nhWalletModel
 		withSession(session sqlx.Session) NhWalletModel
-		FindWalletByAddress(ctx context.Context, address ...string) (uint, error)
+		FindWalletByAddress(ctx context.Context, address string) (uint, error)
 	}
 
 	customNhWalletModel struct {
@@ -22,10 +23,10 @@ type (
 	}
 )
 
-func (m *customNhWalletModel) FindWalletByAddress(ctx context.Context, address ...string) (uint, error) {
-	query := fmt.Sprintf("select `uid` from %s where `address` in ? limit 1", m.table)
+func (m *customNhWalletModel) FindWalletByAddress(ctx context.Context, address string) (uint, error) {
+	query := fmt.Sprintf("select `uid` from %s where `address` = ? or `address` = ? limit 1", m.table)
 	var uid uint
-	err := m.conn.QueryRowCtx(ctx, &uid, query, address)
+	err := m.conn.QueryRowCtx(ctx, &uid, query, address, aptos.StrPadAptosAddress(address))
 	return uid, err
 }
 

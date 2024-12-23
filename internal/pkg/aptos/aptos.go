@@ -35,7 +35,6 @@ func GetTransactionOwnerAddress(contract, txHash, aptosNet string) (string, erro
 	// Validate contract address
 	function := payload["function"].(string)
 	parts := strings.Split(function, "::")
-	fmt.Println(parts[0] + "::" + parts[1])
 	if len(parts) < 2 || parts[0]+"::"+parts[1] != contract {
 		return "", errors.New("invalid contract address")
 	}

@@ -104,7 +104,7 @@ func (l *VerifyTaskResultLogic) checkoutTranscation(uid int, txHash string) bool
 		l.Errorw("get transaction owner address error", logx.Field("err", err))
 		return false
 	}
-	targetUid, err := l.svcCtx.WalletModel.FindWalletByAddress(l.ctx, address, aptos.StrPadAptosAddress(address))
+	targetUid, err := l.svcCtx.WalletModel.FindWalletByAddress(l.ctx, address)
 	if err != nil {
 		l.Errorw("find wallet by address error", logx.Field("err", err), logx.Field("address", address), logx.Field("target_uid", targetUid))
 		return false

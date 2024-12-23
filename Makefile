@@ -32,7 +32,7 @@ api:
 .PHONY: build
 # 编译二进制可执行文件
 build:
-	mkdir -p bin/ && go build -ldflags="-s -w" -tags no_k8s -o ./bin/ ./...
+	mkdir -p bin/ && CGO_ENABLED=0 go build -ldflags="-s -w" -tags no_k8s -o ./bin/ ./...
 
 .PHONY: img
 # 构建Docker镜像
