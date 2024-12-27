@@ -34,6 +34,24 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 	server.AddRoutes(
 		[]rest.Route{
 			{
+				// 质押NFT
+				Method:  http.MethodPost,
+				Path:    "/nft/stake",
+				Handler: task.StakeNftHandler(serverCtx),
+			},
+			{
+				// 取消质押NFT
+				Method:  http.MethodPost,
+				Path:    "/nft/unstake",
+				Handler: task.UnStakeNftHandler(serverCtx),
+			},
+			{
+				// 拉取玩家持有的nft列表
+				Method:  http.MethodGet,
+				Path:    "/nfts",
+				Handler: task.GetNftListHandler(serverCtx),
+			},
+			{
 				// 领取任务奖励
 				Method:  http.MethodGet,
 				Path:    "/reward/:id",
@@ -44,6 +62,12 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 				Method:  http.MethodGet,
 				Path:    "/task",
 				Handler: task.VerifyTaskResultHandler(serverCtx),
+			},
+			{
+				// 质押任务详情
+				Method:  http.MethodGet,
+				Path:    "/task/stake",
+				Handler: task.GetStakeTaskDetailHandler(serverCtx),
 			},
 		},
 		rest.WithJwt(serverCtx.Config.Auth.AccessSecret),

@@ -17,12 +17,23 @@ type (
 		withSession(session sqlx.Session) NhNftHolderModel
 		FindOtherUpdateSeq(ctx context.Context, updateSeq int) ([]*NhNftHolder, error)
 		DeleteOtherUpdateSeq(ctx context.Context, updateSeq int) error
+		FindTokensByAddress(ctx context.Context, address string) ([]string, error)
 	}
 
 	customNhNftHolderModel struct {
 		*defaultNhNftHolderModel
 	}
 )
+
+func (m *customNhNftHolderModel) FindTokensByAddress(ctx context.Context, address string) ([]string, error) {
+	query := fmt.Sprintf("select `token_id` from %s where `address` = ?", m.table)
+	var tokens []string
+	err := m.conn.QueryRowsCtx(ctx, &tokens, query, address)
+	if err != nil && !errors.Is(err, sqlx.ErrNotFound) {
+		return nil, err
+	}
+	return tokens, nil
+}
 
 func (m *customNhNftHolderModel) DeleteOtherUpdateSeq(ctx context.Context, updateSeq int) error {
 	delSql := fmt.Sprintf("delete from %s where `update_seq` != ?", m.table)

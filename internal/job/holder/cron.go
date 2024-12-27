@@ -1,8 +1,9 @@
-package pledge
+package holder
 
 import (
 	"context"
 	"errors"
+	"github.com/robfig/cron/v3"
 	"github.com/spf13/cast"
 	"github.com/zeromicro/go-zero/core/logx"
 	"nova_task/internal/model"
@@ -10,28 +11,28 @@ import (
 	"time"
 )
 
-type Pledge struct {
+type Cron struct {
 	ctx    context.Context
 	svcCtx *svc.ServiceContext
 }
 
-func NewPledge(ctx context.Context, svcCtx *svc.ServiceContext) *Pledge {
-	pg := &Pledge{
+func NewCron(ctx context.Context, svcCtx *svc.ServiceContext) cron.Job {
+	pg := &Cron{
 		ctx:    ctx,
 		svcCtx: svcCtx,
 	}
-	if svcCtx.Config.PledgeCron.RunOnStart {
+	if svcCtx.Config.NftTaskCron.HolderCheckRunOnStart {
 		pg.Run()
 	}
 	return pg
 }
 
-func (p *Pledge) Spec() string {
-	return p.svcCtx.Config.PledgeCron.Spec
+func (c *Cron) Spec() string {
+	return c.svcCtx.Config.NftTaskCron.HolderSpec
 }
 
-func (p *Pledge) Run() {
-	logx.Debugw("run pledge cron task")
+func (c *Cron) Run() {
+	logx.Debugw("run Cron cron task")
 	ols, err := GetOwnerList()
 	if err != nil {
 		logx.Errorw("get owner list error", logx.Field("error", err))
@@ -42,7 +43,7 @@ func (p *Pledge) Run() {
 		for _, tk := range o.TokenBalances {
 			balance := cast.ToInt(tk.Balance)
 			logx.Debugw("owner token", logx.Field("address", o.OwnerAddress), logx.Field("token", tk.TokenID), logx.Field("balance", tk.Balance))
-			nft, err := p.svcCtx.NftHolderModel.FindOneByAddressTokenId(p.ctx, o.OwnerAddress, tk.TokenID)
+			nft, err := c.svcCtx.NftHolderModel.FindOneByAddressTokenId(c.ctx, o.OwnerAddress, tk.TokenID)
 			if err != nil {
 				if errors.Is(err, model.ErrNotFound) {
 					nft = &model.NhNftHolder{
@@ -60,7 +61,7 @@ func (p *Pledge) Run() {
 			var value int
 			if nft.Id == 0 {
 				// 新增
-				_, err = p.svcCtx.NftHolderModel.Insert(p.ctx, nft)
+				_, err = c.svcCtx.NftHolderModel.Insert(c.ctx, nft)
 				value = balance
 			} else {
 				// 持有数量变化
@@ -68,7 +69,7 @@ func (p *Pledge) Run() {
 				if value != 0 {
 					nft.Balance = balance
 					nft.UpdateSeq = updateSeq
-					err = p.svcCtx.NftHolderModel.Update(p.ctx, nft)
+					err = c.svcCtx.NftHolderModel.Update(c.ctx, nft)
 				}
 			}
 
@@ -78,7 +79,7 @@ func (p *Pledge) Run() {
 
 			// 余额有变化，记录变化日志
 			if value != 0 {
-				_, err = p.svcCtx.NftHolderChangeLogModel.Insert(p.ctx, &model.NhNftHolderChangeLog{
+				_, err = c.svcCtx.NftHolderChangeLogModel.Insert(c.ctx, &model.NhNftHolderChangeLog{
 					Address: o.OwnerAddress,
 					TokenId: tk.TokenID,
 					Value:   balance,
@@ -92,13 +93,13 @@ func (p *Pledge) Run() {
 	}
 
 	// 删除已经不持有的地址，且添加变化日志
-	nfts, err := p.svcCtx.NftHolderModel.FindOtherUpdateSeq(p.ctx, updateSeq)
+	nfts, err := c.svcCtx.NftHolderModel.FindOtherUpdateSeq(c.ctx, updateSeq)
 	if err != nil {
 		logx.Errorw("find other update seq error", logx.Field("error", err))
 		return
 	}
 	for _, nft := range nfts {
-		_, err = p.svcCtx.NftHolderChangeLogModel.Insert(p.ctx, &model.NhNftHolderChangeLog{
+		_, err = c.svcCtx.NftHolderChangeLogModel.Insert(c.ctx, &model.NhNftHolderChangeLog{
 			Address: nft.Address,
 			TokenId: nft.TokenId,
 			Value:   -nft.Balance,
@@ -108,7 +109,7 @@ func (p *Pledge) Run() {
 			logx.Errorw("delete nft holder error", logx.Field("error", err), logx.Field("address", nft.Address), logx.Field("token", nft.TokenId))
 		}
 	}
-	err = p.svcCtx.NftHolderModel.DeleteOtherUpdateSeq(p.ctx, updateSeq)
+	err = c.svcCtx.NftHolderModel.DeleteOtherUpdateSeq(c.ctx, updateSeq)
 	if err != nil {
 		logx.Errorw("delete other update seq error", logx.Field("error", err), logx.Field("update_seq", updateSeq))
 	}

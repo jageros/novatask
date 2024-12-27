@@ -18,8 +18,11 @@ const (
 	ErrGenerateToken   Reason = 1005 // 生成token错误
 
 	// ======= 业务层错误：20000~29999 =======
-	ErrUnknownLogicError Reason = 20000 // 未知的业务错误
-	ErrTaskNotFound      Reason = 20001 // 任务不存在
-	ErrTaskAlreadyReward Reason = 20002 // 任务已领取
-	ErrTaskNotFinished   Reason = 20003 // 任务未完成
+	ErrUnknownLogicError  Reason = 20000 // 未知的业务错误
+	ErrTaskNotFound       Reason = 20001 // 任务不存在
+	ErrTaskAlreadyReward  Reason = 20002 // 任务已领取
+	ErrTaskNotFinished    Reason = 20003 // 任务未完成
+	ErrNotBindWallet      Reason = 20004 // 未绑定钱包
+	ErrTaskOpenDateNotSet Reason = 20005 // 任务开放时间未设置
+	ErrTaskConfNotSet     Reason = 20006 // 任务配置未设置
 )

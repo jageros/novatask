@@ -23,6 +23,9 @@ MySql: # mysql相关配置
   Password: "jMDqPQM^a6hsAR" # mysql密码
   Database: "nova_home" # 数据库名
 
+Redis:
+  Host: "127.0.0.1:6379"
+
 Cache:
   - Host: "127.0.0.1:6379"
 
@@ -31,14 +34,11 @@ Earn:
   ClientSecret: "GJpQ4TmX4p2VMY7U3XtExZQKYfibMv24"
   GameId: "c0deda99-bb15-47a2-a3be-f1fe2983cde2"
 
-DailyPay:
-  Contract: "0xf5b1c3f66c418071b025e3fa63e0f0100240951477fa45c760de80e3232b95bf::my_counter"
-  Network: "testnet"
-
 EarnCorn:
   Spec: "@every 5m"
   RunOnStart : true
 
-PledgeCron:
-  Spec: "@every 30m"
-  RunOnStart : true
+NftTaskCron:
+  HolderSpec: "@every 30m"
+  SettleSpec: "5 0 0 * * ?" # 每天凌晨0点5秒执行质押结算
+  HolderCheckRunOnStart : false

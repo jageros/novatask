@@ -2,4 +2,7 @@ package consts
 
 const (
 	EarnAllianceInviterId = "earn_alliance_inviter_id"
+	DailyPayConf          = "daily_pay_conf"
+	NftStakeTaskDate      = "nft_stake_task_date"
+	NftStakeTaskConf      = "nft_stake_task_conf"
 )
