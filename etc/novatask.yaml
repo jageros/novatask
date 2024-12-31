@@ -1,8 +1,9 @@
 Name: novatask
 Host: 0.0.0.0
-Port: 443
-CertFile: "etc/cert/saas.crt"
-KeyFile: "etc/cert/saas.key"
+Port: 8888
+Timeout: 30000
+#CertFile: "etc/cert/saas.crt"
+#KeyFile: "etc/cert/saas.key"
 
 Log:
 #  Mode: "file"
@@ -18,7 +19,7 @@ Auth: # js-sdk鉴权相关配置
   AccessSecret: "Mj2G%szYe&$MP@ytNv8JktQN1n5^cPq%" # 鉴权token密钥
 
 MySql: # mysql相关配置
-  Addr: "192.168.2.108:3306" # mysql地址
+  Addr: "192.168.20.101:3306" # mysql地址
   User: "huangjie" # mysql用户
   Password: "jMDqPQM^a6hsAR" # mysql密码
   Database: "nova_home" # 数据库名
@@ -35,10 +36,10 @@ Earn:
   GameId: "c0deda99-bb15-47a2-a3be-f1fe2983cde2"
 
 EarnCorn:
-  Spec: "@every 5m"
-  RunOnStart : true
+  Spec: "" #"@every 5m"
+  RunOnStart : false
 
 NftTaskCron:
-  HolderSpec: "@every 30m"
+  HolderSpec: "" #"@every 30m"
   SettleSpec: "5 0 0 * * ?" # 每天凌晨0点5秒执行质押结算
   HolderCheckRunOnStart : false

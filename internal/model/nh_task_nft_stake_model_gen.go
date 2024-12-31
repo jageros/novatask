@@ -40,6 +40,7 @@ type (
 	NhTaskNftStake struct {
 		Id        uint      `db:"id"`
 		Uid       uint      `db:"uid"`        // 用户钱包
+		RoleId    uint64    `db:"role_id"`    // 角色id
 		TokenId   string    `db:"token_id"`   // token id
 		State     int8      `db:"state"`      // 状态：1质押中， 0已取消质押
 		CreatedAt time.Time `db:"created_at"` // 创建时间
@@ -89,14 +90,14 @@ func (m *defaultNhTaskNftStakeModel) FindOneByUidTokenId(ctx context.Context, ui
 }
 
 func (m *defaultNhTaskNftStakeModel) Insert(ctx context.Context, data *NhTaskNftStake) (sql.Result, error) {
-	query := fmt.Sprintf("insert into %s (%s) values (?, ?, ?)", m.table, nhTaskNftStakeRowsExpectAutoSet)
-	ret, err := m.conn.ExecCtx(ctx, query, data.Uid, data.TokenId, data.State)
+	query := fmt.Sprintf("insert into %s (%s) values (?, ?, ?, ?)", m.table, nhTaskNftStakeRowsExpectAutoSet)
+	ret, err := m.conn.ExecCtx(ctx, query, data.Uid, data.RoleId, data.TokenId, data.State)
 	return ret, err
 }
 
 func (m *defaultNhTaskNftStakeModel) Update(ctx context.Context, newData *NhTaskNftStake) error {
 	query := fmt.Sprintf("update %s set %s where `id` = ?", m.table, nhTaskNftStakeRowsWithPlaceHolder)
-	_, err := m.conn.ExecCtx(ctx, query, newData.Uid, newData.TokenId, newData.State, newData.Id)
+	_, err := m.conn.ExecCtx(ctx, query, newData.Uid, newData.RoleId, newData.TokenId, newData.State, newData.Id)
 	return err
 }
 

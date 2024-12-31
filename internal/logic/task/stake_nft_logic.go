@@ -26,7 +26,7 @@ func NewStakeNftLogic(ctx context.Context, svcCtx *svc.ServiceContext) *StakeNft
 
 func (l *StakeNftLogic) StakeNft(req *types.StakeNftList) error {
 	uid := utils.GetUidUint(l.ctx)
-	err := l.svcCtx.StakeNftModel.StakeNft(l.ctx, uid, req.TokenIds)
+	err := l.svcCtx.StakeNftModel.StakeNft(l.ctx, uid, req.RoleId, req.TokenIds)
 	if err != nil {
 		l.Errorw("stake nft failed", logx.Field("err", err), logx.Field("uid", uid), logx.Field("tokenIds", req.TokenIds))
 		return errs.New(errs.ErrDatabaseOperate, err)

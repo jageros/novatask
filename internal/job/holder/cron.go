@@ -43,7 +43,7 @@ func (c *Cron) Run() {
 		for _, tk := range o.TokenBalances {
 			balance := cast.ToInt(tk.Balance)
 			logx.Debugw("owner token", logx.Field("address", o.OwnerAddress), logx.Field("token", tk.TokenID), logx.Field("balance", tk.Balance))
-			nft, err := c.svcCtx.NftHolderModel.FindOneByAddressTokenId(c.ctx, o.OwnerAddress, tk.TokenID)
+			nft, err := c.svcCtx.NftHolderModel.FindOneByTokenId(c.ctx, tk.TokenID)
 			if err != nil {
 				if errors.Is(err, model.ErrNotFound) {
 					nft = &model.NhNftHolder{
