@@ -29,6 +29,7 @@ type ServiceContext struct {
 	StakeNftLogModel        model.NhTaskNftStakeLogModel
 	StakeRewardModel        model.NhTaskNftStakeRewardModel
 	GamePitModel            model.NhGamePitModel
+	StakePropertyModel      model.NhNftStakePropertyModel
 
 	Earn   *ea.Client
 	DBConn sqlx.SqlConn
@@ -57,6 +58,7 @@ func NewServiceContext(c config.Config) *ServiceContext {
 		StakeNftLogModel:        model.NewNhTaskNftStakeLogModel(dbConn),
 		StakeRewardModel:        model.NewNhTaskNftStakeRewardModel(dbConn),
 		GamePitModel:            model.NewNhGamePitModel(dbConn),
+		StakePropertyModel:      model.NewNhNftStakePropertyModel(dbConn),
 
 		Earn:   c.Earn.BuildEarnClient(),
 		DBConn: dbConn,
