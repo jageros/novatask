@@ -27,7 +27,7 @@ func NewUnStakeNftLogic(ctx context.Context, svcCtx *svc.ServiceContext) *UnStak
 
 func (l *UnStakeNftLogic) UnStakeNft(req *types.UnStakeNftReq) error {
 	uid := utils.GetUidUint(l.ctx)
-	err := l.svcCtx.StakeNftModel.UnStakeNft(l.ctx, uid, req.TokenId)
+	err := l.svcCtx.StakeNftModel.UnStakeNft(l.ctx, uid, req.TokenId, false)
 	if err != nil {
 		l.Errorw("unstake nft failed", logx.Field("err", err), logx.Field("uid", uid), logx.Field("tokenIds", req.TokenId))
 		return errs.New(errs.ErrDatabaseOperate, err)

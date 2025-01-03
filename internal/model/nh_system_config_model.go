@@ -3,6 +3,7 @@ package model
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"github.com/zeromicro/go-zero/core/stores/cache"
 	"github.com/zeromicro/go-zero/core/stores/sqlx"
 	"nova_task/internal/consts"
@@ -18,12 +19,36 @@ type (
 		nhSystemConfigModel
 		GetNftStakeTaskOpenDate(ctx context.Context) (start, end time.Time, err error)
 		GetNftStakeTaskConf(ctx context.Context) (conf NftStakeTaskConf, err error)
+		GetCarvApiKey(ctx context.Context) (apiKey string, err error)
+		GetAdminSecret(ctx context.Context) (secret string, err error)
 	}
 
 	customNhSystemConfigModel struct {
 		*defaultNhSystemConfigModel
 	}
 )
+
+func (m *customNhSystemConfigModel) GetAdminSecret(ctx context.Context) (secret string, err error) {
+	cf, err := m.FindOneByName(ctx, consts.CarvApiKey)
+	if err != nil {
+		if !errors.Is(err, sqlx.ErrNotFound) {
+			return "", err
+		}
+		return "", nil
+	}
+	return cf.Value, nil
+}
+
+func (m *customNhSystemConfigModel) GetCarvApiKey(ctx context.Context) (string, error) {
+	cf, err := m.FindOneByName(ctx, consts.CarvApiKey)
+	if err != nil {
+		if !errors.Is(err, sqlx.ErrNotFound) {
+			return "", err
+		}
+		return "", nil
+	}
+	return cf.Value, nil
+}
 
 // NewNhSystemConfigModel returns a model for the database table.
 func NewNhSystemConfigModel(conn sqlx.SqlConn, c cache.CacheConf, opts ...cache.Option) NhSystemConfigModel {

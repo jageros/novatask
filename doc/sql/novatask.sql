@@ -39,31 +39,28 @@ CREATE TABLE `nh_nft_holder_change_log`
 
 CREATE TABLE `nh_task_nft_stake`
 (
-    `id`         int unsigned NOT NULL AUTO_INCREMENT,
-    `uid`        int unsigned NOT NULL COMMENT '用户钱包',
+    `id`         int unsigned    NOT NULL AUTO_INCREMENT,
+    `uid`        int unsigned    NOT NULL COMMENT '用户钱包',
     `role_id`    bigint unsigned NOT NULL COMMENT '角色id',
-    `token_id`   varchar(32)  NOT NULL COMMENT 'token id',
-    `state`      tinyint      NOT NULL DEFAULT 0 COMMENT '状态：1质押中， 0已取消质押',
-    `created_at` timestamp    NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
-    `updated_at` timestamp    NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '修改时间',
+    `token_id`   varchar(32)     NOT NULL COMMENT 'token id',
+    `state`      tinyint         NOT NULL DEFAULT 0 COMMENT '状态：1质押中， 0已取消质押',
+    `created_at` timestamp       NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+    `updated_at` timestamp       NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '修改时间',
     PRIMARY KEY (`id`),
-    UNIQUE KEY (`uid`, `token_id`)
+    UNIQUE KEY (`token_id`)
 ) COMMENT ='nft质押表';
 
 CREATE TABLE `nh_task_nft_stake_log`
 (
-    `id`         int unsigned NOT NULL AUTO_INCREMENT,
-    `uid`        int unsigned NOT NULL COMMENT '用户钱包',
+    `id`         int unsigned    NOT NULL AUTO_INCREMENT,
+    `uid`        int unsigned    NOT NULL COMMENT '用户钱包',
     `role_id`    bigint unsigned NOT NULL COMMENT '角色id',
-    `address`    varchar(80)  NOT NULL COMMENT '钱包地址',
-    `token_id`   varchar(32)  NOT NULL COMMENT 'token id',
-    `award_seq`  int          NOT NULL COMMENT '派奖序列号',
-    `balance`    int(11)      NOT NULL COMMENT '余额',
-    `stake`      tinyint      NOT NULL DEFAULT 0 COMMENT '状态：1质押中， 0未质押',
-    `created_at` timestamp    NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
-    `updated_at` timestamp    NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '修改时间',
+    `token_id`   varchar(32)     NOT NULL COMMENT 'token id',
+    `operate`    tinyint         NOT NULL DEFAULT 0 COMMENT '状态：1质押， 2取消质押, 3转出',
+    `created_at` timestamp       NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+    `updated_at` timestamp       NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '修改时间',
     PRIMARY KEY (`id`)
-) COMMENT ='派奖时nft质押日志表';
+) COMMENT ='nft质押日志表';
 
 CREATE TABLE `nh_task_nft_stake_reward`
 (
@@ -80,3 +77,17 @@ CREATE TABLE `nh_task_nft_stake_reward`
     PRIMARY KEY (`id`),
     UNIQUE KEY (`uid`, `award_seq`)
 ) COMMENT ='nft质押派奖表';
+
+CREATE TABLE `nh_email_reward`
+(
+    `id`          int unsigned   NOT NULL AUTO_INCREMENT,
+    `email`       varchar(80)    NOT NULL COMMENT '邮箱',
+    `uid`         int unsigned   NOT NULL DEFAULT 0 COMMENT '用户id',
+    `reward_type` varchar(32)    NOT NULL COMMENT '奖励类型：[points,elite_points,castile,keys]',
+    `value`       decimal(18, 6) NOT NULL DEFAULT 0 COMMENT '需要发送的积分',
+    `remark`      varchar(256)   NOT NULL DEFAULT '' COMMENT '备注',
+    `sent_at`     int            NOT NULL DEFAULT 0 COMMENT '发放时间戳',
+    `created_at`  timestamp      NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+    `updated_at`  timestamp      NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '修改时间',
+    PRIMARY KEY (`id`)
+) COMMENT ='需要发放积分的';

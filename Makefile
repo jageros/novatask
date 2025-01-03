@@ -21,13 +21,13 @@ init:
 # 格式化api文件
 api-format:
 	goctl api format --dir doc/api/
-	goctl api plugin -plugin goctl-swagger="swagger -filename nova-task.json" -api doc/api/nova-task.api -dir doc/swagger
+	goctl api plugin -plugin goctl-swagger="swagger -filename nova.json" -api doc/api/nova.api -dir doc/swagger
 
 .PHONY: api
 # 根据api文件生成代码
 api:
 	make api-format
-	goctl api go -api doc/api/nova-task.api --dir . --style go_zero
+	goctl api go -api doc/api/nova.api --dir . --style go_zero
 
 .PHONY: build
 # 编译二进制可执行文件

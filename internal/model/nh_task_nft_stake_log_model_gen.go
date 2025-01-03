@@ -40,11 +40,8 @@ type (
 		Id        uint      `db:"id"`
 		Uid       uint      `db:"uid"`        // 用户钱包
 		RoleId    uint64    `db:"role_id"`    // 角色id
-		Address   string    `db:"address"`    // 钱包地址
 		TokenId   string    `db:"token_id"`   // token id
-		AwardSeq  int       `db:"award_seq"`  // 派奖序列号
-		Balance   int       `db:"balance"`    // 余额
-		Stake     int8      `db:"stake"`      // 状态：1质押中， 0未质押
+		Operate   int8      `db:"operate"`    // 状态：1质押， 2取消质押, 3转出
 		CreatedAt time.Time `db:"created_at"` // 创建时间
 		UpdatedAt time.Time `db:"updated_at"` // 修改时间
 	}
@@ -78,14 +75,14 @@ func (m *defaultNhTaskNftStakeLogModel) FindOne(ctx context.Context, id uint) (*
 }
 
 func (m *defaultNhTaskNftStakeLogModel) Insert(ctx context.Context, data *NhTaskNftStakeLog) (sql.Result, error) {
-	query := fmt.Sprintf("insert into %s (%s) values (?, ?, ?, ?, ?, ?, ?)", m.table, nhTaskNftStakeLogRowsExpectAutoSet)
-	ret, err := m.conn.ExecCtx(ctx, query, data.Uid, data.RoleId, data.Address, data.TokenId, data.AwardSeq, data.Balance, data.Stake)
+	query := fmt.Sprintf("insert into %s (%s) values (?, ?, ?, ?)", m.table, nhTaskNftStakeLogRowsExpectAutoSet)
+	ret, err := m.conn.ExecCtx(ctx, query, data.Uid, data.RoleId, data.TokenId, data.Operate)
 	return ret, err
 }
 
 func (m *defaultNhTaskNftStakeLogModel) Update(ctx context.Context, data *NhTaskNftStakeLog) error {
 	query := fmt.Sprintf("update %s set %s where `id` = ?", m.table, nhTaskNftStakeLogRowsWithPlaceHolder)
-	_, err := m.conn.ExecCtx(ctx, query, data.Uid, data.RoleId, data.Address, data.TokenId, data.AwardSeq, data.Balance, data.Stake, data.Id)
+	_, err := m.conn.ExecCtx(ctx, query, data.Uid, data.RoleId, data.TokenId, data.Operate, data.Id)
 	return err
 }
 

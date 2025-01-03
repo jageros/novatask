@@ -3,6 +3,11 @@
 
 package types
 
+type CarvResult struct {
+	Result *Result `json:"result"`
+	Error  *Error  `json:"error"`
+}
+
 type Community struct {
 	Id          uint   `json:"id"`          // 社区ID
 	Title       string `json:"title"`       // 社区标题
@@ -10,6 +15,22 @@ type Community struct {
 	Description string `json:"description"` // 社区描述
 	StartAt     int64  `json:"start_at"`    // 开始时间
 	EndAt       int64  `json:"end_at"`      // 结束时间
+}
+
+type EmailKey struct {
+	Email  string `form:"email"`
+	ApiKey string `Header:"x-api-key"`
+}
+
+type EmailReward struct {
+	Email      string  `json:"email"`
+	RewardType string  `json:"reward_type"`
+	Value      float64 `json:"value"`
+}
+
+type Error struct {
+	Code    int    `json:"code"`
+	Message string `json:"message"`
 }
 
 type GetCommunityListResp struct {
@@ -32,9 +53,13 @@ type GetTaskRewardResp struct {
 	Points int `json:"points"` // 积分
 }
 
+type Result struct {
+	IsValid bool `json:"isValid"`
+}
+
 type StakeNftList struct {
-	RoleId   uint64   `json:"role_id"`   // 角色id
-	TokenIds []string `json:"token_ids"` // nft列表
+	RoleId   uint64   `json:"role_id,optional"` // 角色id
+	TokenIds []string `json:"token_ids"`        // nft列表
 }
 
 type StakeTaskDetail struct {
@@ -71,6 +96,12 @@ type TaskIdPath struct {
 
 type UnStakeNftReq struct {
 	TokenId string `json:"token_id"` // nftID
+}
+
+type UnlockChapterReq struct {
+	Email   string `form:"email"`
+	Chapter int    `form:"chapter"`
+	ApiKey  string `Header:"x-api-key"`
 }
 
 type UserNft struct {

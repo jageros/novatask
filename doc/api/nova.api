@@ -1,0 +1,12 @@
+syntax = "v1"
+
+import "task.api"
+import "carv.api"
+import "admin.api"
+
+info (
+	desc:   "nova api"
+	author: "jager"
+	email:  "lhj168os@gmail.com"
+)
+

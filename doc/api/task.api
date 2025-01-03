@@ -132,7 +132,7 @@ type UserNftList {
 
 // StakeNftList 质押请求参数NFT列表
 type StakeNftList {
-	RoleId   uint64   `json:"role_id"` // 角色id
+	RoleId   uint64   `json:"role_id,optional"` // 角色id
 	TokenIds []string `json:"token_ids"` // nft列表
 }
 

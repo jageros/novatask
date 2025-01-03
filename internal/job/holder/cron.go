@@ -108,6 +108,15 @@ func (c *Cron) Run() {
 		if err != nil {
 			logx.Errorw("delete nft holder error", logx.Field("error", err), logx.Field("address", nft.Address), logx.Field("token", nft.TokenId))
 		}
+		uid, err := c.svcCtx.WalletModel.FindUidByAddress(c.ctx, nft.Address)
+		if err != nil {
+			logx.Errorw("find uid by address error", logx.Field("error", err), logx.Field("address", nft.Address))
+			continue
+		}
+		err = c.svcCtx.StakeNftModel.UnStakeNft(c.ctx, uid, nft.TokenId, true)
+		if err != nil {
+			logx.Errorw("un stake nft error", logx.Field("error", err), logx.Field("address", nft.Address), logx.Field("token", nft.TokenId))
+		}
 	}
 	err = c.svcCtx.NftHolderModel.DeleteOtherUpdateSeq(c.ctx, updateSeq)
 	if err != nil {
