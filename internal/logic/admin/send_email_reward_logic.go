@@ -35,6 +35,7 @@ func (l *SendEmailRewardLogic) SendEmailReward() error {
 	}
 
 	if len(rewards) <= 0 {
+		l.Infow("no email reward to send")
 		return errs.Success()
 	}
 
@@ -66,6 +67,8 @@ func (l *SendEmailRewardLogic) SendEmailReward() error {
 			}
 			if err != nil {
 				l.Errorw("add asset failed", logx.Field("err", err), logx.Field("uid", u.Id), logx.Field("rewardType", rw.RewardType), logx.Field("value", rw.Value))
+			} else {
+				l.Infow("add asset success", logx.Field("uid", u.Id), logx.Field("rewardType", rw.RewardType), logx.Field("value", rw.Value))
 			}
 			_, err = l.svcCtx.TaskAssetRecordModel.Insert(ctx, &model.NhTaskAssetRecord{
 				Uid:        int(u.Id),
@@ -80,5 +83,5 @@ func (l *SendEmailRewardLogic) SendEmailReward() error {
 		}
 	})
 
-	return nil
+	return errs.Success()
 }

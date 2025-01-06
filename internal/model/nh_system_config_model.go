@@ -29,7 +29,7 @@ type (
 )
 
 func (m *customNhSystemConfigModel) GetAdminSecret(ctx context.Context) (secret string, err error) {
-	cf, err := m.FindOneByName(ctx, consts.CarvApiKey)
+	cf, err := m.FindOneByName(ctx, consts.AdminSecret)
 	if err != nil {
 		if !errors.Is(err, sqlx.ErrNotFound) {
 			return "", err

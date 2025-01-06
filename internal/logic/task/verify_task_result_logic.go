@@ -72,6 +72,15 @@ func (l *VerifyTaskResultLogic) VerifyTaskResult(req *types.VerifyTaskResultReq)
 		if tw.TwitterId == "" {
 			return &types.VerifyTaskResultResp{Finish: false}, nil
 		}
+	case model.TASKTYPE_INVITE_USER:
+		count, err := l.svcCtx.PromoteBindModel.UserInviteCount(l.ctx, uint(uid))
+		if err != nil {
+			l.Errorw("get user invite count failed", logx.Field("err", err), logx.Field("uid", uid))
+			return nil, errs.New(errs.ErrDatabaseOperate, err)
+		}
+		if count < cast.ToInt64(task.Param) {
+			return &types.VerifyTaskResultResp{Finish: false}, nil
+		}
 
 	case model.TASKTYPE_BIND_DISCORD:
 	case model.TASKTYPE_DAILY_PAY:
