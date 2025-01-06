@@ -1,5 +1,5 @@
 services:
-  saas-server:
+  nova-task:
     image: harbor.phantom-u3d002.com/nova/nova-task:latest
     container_name: nova-task
     privileged: true

@@ -90,7 +90,7 @@ func (m *customNhPromoteBindModel) UserInviteCount(ctx context.Context, uid uint
 	if ok {
 		return v.(int64), nil
 	}
-	query := fmt.Sprintf("select count(*) as `count` from %s where `share_uid` = ?", m.table)
+	query := fmt.Sprintf("SELECT COUNT(*) as count FROM %s pb JOIN `nh_twitter` tw ON pb.invited_uid = tw.uid WHERE pb.share_uid = ?", m.table)
 	var count int64
 	err := m.conn.QueryRowCtx(ctx, &count, query, uid)
 	if err != nil && !errors.Is(err, sqlx.ErrNotFound) {
