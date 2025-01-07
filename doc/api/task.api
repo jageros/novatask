@@ -58,14 +58,14 @@ type Task {
 	Points         int    `json:"points"` // 任务积分
 	ButtonText     string `json:"button_text"` // 按钮文字
 	Params         string `json:"params"` // 参数
-	Type           int8   `json:"type"` // 任务类型: 0=follow_twitter,1=bind_twitter,2=cast_twitter,3=publish_twitter,4=repost_twitter,5=watch_youtube,6=follow_youtube,7=bind_discord,8=join_telegram,9=daily_pay,10=invite_user
+	Type           int8   `json:"type"` // 任务类型: 0=follow_twitter,1=bind_twitter,2=cast_twitter,3=publish_twitter,4=repost_twitter,5=watch_youtube,6=follow_youtube,7=bind_discord,8=join_telegram,9=daily_pay,10=invite_user,11=ambassador_task
 	Url            string `json:"url"` // 跳转链接
 	Sort           int    `json:"sort"` // 排序
 	StartAt        string `json:"start_at"` // 开始时间
 	EndAt          string `json:"end_at"` // 结束时间
 	HasFinishCount int    `json:"has_finish_count"` // 当前完成进度
 	TotalCount     int    `json:"total_count"` // 总进度
-	FinishState    int8   `json:"finish_state"` // 0:未完成 1:待校验 2:已完成未领取 3:已领取
+	FinishState    int8   `json:"finish_state"` // 0:未完成 1:待校验 2:已完成未领取 3:已领取 4:不可参与
 }
 
 type GetTaskListResp {

@@ -5,11 +5,12 @@ import "github.com/zeromicro/go-zero/core/stores/sqlx"
 var _ NhTaskProgressModel = (*customNhTaskProgressModel)(nil)
 
 const (
-	// 任务的阶段, 0:未完成 1:待校验 2:已完成未领取 3:已领取
-	TASK_PROGRESS_NOT_FINISHED = 0
-	TASK_PROGRESS_WAIT_VERIFY  = 1
-	TASK_PROGRESS_WAIT_REWARD  = 2
-	TASK_PROGRESS_REWARDED     = 3
+	TASK_PROGRESS_NOT_ALLOWED  = -1 // 任务不可参与
+	TASK_PROGRESS_NOT_FINISHED = 0  // 未完成
+	TASK_PROGRESS_WAIT_VERIFY  = 1  // 待校验
+	TASK_PROGRESS_WAIT_REWARD  = 2  // 待领取
+	TASK_PROGRESS_REWARDED     = 3  // 已领取
+
 )
 
 type (
