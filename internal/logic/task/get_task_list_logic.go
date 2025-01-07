@@ -84,7 +84,7 @@ func (l *GetTaskListLogic) GetTaskList(uid int, req *types.GetTaskListReq) (*typ
 					hasFinishCount = 1
 				} else {
 					hasFinishCount = 0
-					hasFinishCount = model.TASK_PROGRESS_NOT_ALLOWED
+					finishState = model.TASK_PROGRESS_NOT_ALLOWED
 				}
 			case model.TASKTYPE_BIND_TWITTER:
 				if hasBindTwitter == 0 {
