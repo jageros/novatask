@@ -28,25 +28,12 @@ func NewBindWalletLogic(ctx context.Context, svcCtx *svc.ServiceContext) *BindWa
 }
 
 func (l *BindWalletLogic) BindWallet(req *types.EmailKey) (*types.CarvResult, error) {
-	u, err := l.svcCtx.UserModel.FindOneByEmail(l.ctx, req.Email)
-	if err != nil {
-		if !errors.Is(err, model.ErrNotFound) {
-			return &types.CarvResult{
-				Error: &types.Error{
-					Code:    int(errs.ErrDatabaseOperate),
-					Message: "system error",
-				},
-			}, nil
-		}
-		return &types.CarvResult{
-			Error: &types.Error{
-				Code:    int(errs.ErrUserNotFound),
-				Message: "email not exist",
-			},
-		}, nil
+	uid, errResult := l.svcCtx.FindUserByEmail(l.ctx, req.Email)
+	if errResult != nil {
+		return errResult, nil
 	}
 
-	_, err = l.svcCtx.WalletModel.FindAddressByUid(l.ctx, u.Id)
+	_, err := l.svcCtx.WalletModel.FindAddressByUid(l.ctx, uid)
 	if err != nil {
 		if !errors.Is(err, model.ErrNotFound) {
 			return &types.CarvResult{

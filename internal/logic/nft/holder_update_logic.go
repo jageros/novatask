@@ -76,11 +76,9 @@ func (l *HolderUpdateLogic) HolderUpdate() {
 			} else {
 				// 持有数量变化
 				value = balance - nft.Balance
-				if value != 0 {
-					nft.Balance = balance
-					nft.UpdateSeq = updateSeq
-					err = l.svcCtx.NftHolderModel.Update(l.ctx, nft)
-				}
+				nft.Balance = balance
+				nft.UpdateSeq = updateSeq
+				err = l.svcCtx.NftHolderModel.Update(l.ctx, nft)
 			}
 
 			if err != nil {

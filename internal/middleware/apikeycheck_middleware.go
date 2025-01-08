@@ -8,6 +8,7 @@ import (
 
 type ApiKeyCheckMiddleware struct {
 	conf model.NhSystemConfigModel
+	user model.NhUserModel
 }
 
 func NewApiKeyCheckMiddleware(conf model.NhSystemConfigModel) *ApiKeyCheckMiddleware {
