@@ -2,6 +2,7 @@ package carv
 
 import (
 	"net/http"
+	"nova_task/internal/pkg/errs"
 
 	"github.com/zeromicro/go-zero/rest/httpx"
 	"nova_task/internal/logic/carv"
@@ -13,17 +14,14 @@ import (
 func WalletCheckInHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		var req types.EmailKey
+		ctx := r.Context()
 		if err := httpx.Parse(r, &req); err != nil {
-			httpx.ErrorCtx(r.Context(), w, err)
+			httpx.ErrorCtx(ctx, w, err)
 			return
 		}
 
-		l := carv.NewWalletCheckInLogic(r.Context(), svcCtx)
-		resp, err := l.WalletCheckIn(&req)
-		if err != nil {
-			httpx.ErrorCtx(r.Context(), w, err)
-		} else {
-			httpx.OkJsonCtx(r.Context(), w, resp)
-		}
+		l := carv.NewWalletCheckInLogic(ctx, svcCtx)
+		resp := l.WalletCheckIn(&req)
+		errs.WriteHttpResponse(ctx, w, resp)
 	}
 }

@@ -26,10 +26,10 @@ func NewDownloadAndBindRoleLogic(ctx context.Context, svcCtx *svc.ServiceContext
 	}
 }
 
-func (l *DownloadAndBindRoleLogic) DownloadAndBindRole(req *types.EmailKey) (*types.CarvResult, error) {
-	uid, errResult := l.svcCtx.FindUserByEmail(l.ctx, req.Email)
+func (l *DownloadAndBindRoleLogic) DownloadAndBindRole(req *types.EmailKey) *types.CarvResult {
+	uid, errResult := l.svcCtx.GetUidByEmail(l.ctx, req.Email)
 	if errResult != nil {
-		return errResult, nil
+		return errResult
 	}
 
 	pb, err := l.svcCtx.PromoteBindModel.FindOneByInvitedUid(l.ctx, uid)
@@ -38,20 +38,20 @@ func (l *DownloadAndBindRoleLogic) DownloadAndBindRole(req *types.EmailKey) (*ty
 			return &types.CarvResult{Error: &types.Error{
 				Code:    int(errs.ErrDatabaseOperate),
 				Message: "system error",
-			}}, nil
+			}}
 		}
 		return &types.CarvResult{Result: &types.Result{
 			IsValid: false,
-		}}, nil
+		}}
 	}
 
 	if pb.IsCreateRole == 0 {
 		return &types.CarvResult{Result: &types.Result{
 			IsValid: false,
-		}}, nil
+		}}
 	}
 
 	return &types.CarvResult{
 		Result: &types.Result{IsValid: true},
-	}, nil
+	}
 }

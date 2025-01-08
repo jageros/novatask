@@ -27,4 +27,5 @@ const (
 	ErrTaskConfNotSet     Reason = 20006 // 任务配置未设置
 	ErrUserNotFound       Reason = 20007 // 用户不存在
 	ErrNftNotBelongToUser Reason = 20008 // NFT不属于用户
+	ErrInvalidApiKey      Reason = 20009 // 无效的api key
 )

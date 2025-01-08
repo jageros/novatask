@@ -3,11 +3,14 @@ package errs
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"github.com/zeromicro/go-zero/core/logx"
 	"github.com/zeromicro/go-zero/rest"
 	"github.com/zeromicro/go-zero/rest/httpx"
 	"net/http"
 )
+
+const JsonContentType = "application/json; charset=utf-8"
 
 func init() {
 	httpx.SetErrorHandlerCtx(ErrorHandleCtx)
@@ -71,4 +74,25 @@ func ErrorHandleCtx(ctx context.Context, err error) (int, any) {
 		},
 	}
 	return http.StatusOK, body
+}
+
+func WriteHttpResponse(ctx context.Context, w http.ResponseWriter, v any) {
+	w.Header().Set(httpx.ContentType, JsonContentType)
+	w.WriteHeader(http.StatusOK)
+
+	body, err := json.Marshal(v)
+	if err != nil {
+		logx.WithContext(ctx).Errorw("error marshal response", logx.Field("error", err), logx.Field("value", v))
+		return
+	}
+
+	if n, err := w.Write(body); err != nil {
+		// http.ErrHandlerTimeout has been handled by http.TimeoutHandler,
+		// so it's ignored here.
+		if !errors.Is(err, http.ErrHandlerTimeout) {
+			logx.WithContext(ctx).Errorw("write response failed, error", logx.Field("error", err), logx.Field("value", v))
+		}
+	} else if n < len(body) {
+		logx.WithContext(ctx).Errorf("actual bytes: %d, written bytes: %d", len(body), n)
+	}
 }
