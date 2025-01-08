@@ -2,6 +2,7 @@ package admin
 
 import (
 	"context"
+	"github.com/zeromicro/go-zero/core/threading"
 	"nova_task/internal/logic/nft"
 	"nova_task/internal/pkg/errs"
 
@@ -15,7 +16,6 @@ type NftHolderUpdateLogic struct {
 	svcCtx *svc.ServiceContext
 }
 
-// NFT持有者更新
 func NewNftHolderUpdateLogic(ctx context.Context, svcCtx *svc.ServiceContext) *NftHolderUpdateLogic {
 	return &NftHolderUpdateLogic{
 		Logger: logx.WithContext(ctx),
@@ -25,7 +25,9 @@ func NewNftHolderUpdateLogic(ctx context.Context, svcCtx *svc.ServiceContext) *N
 }
 
 func (l *NftHolderUpdateLogic) NftHolderUpdate() error {
-	lg := nft.NewHolderUpdateLogic(l.ctx, l.svcCtx)
-	lg.HolderUpdate()
+	threading.GoSafe(func() {
+		lg := nft.NewHolderUpdateLogic(context.Background(), l.svcCtx)
+		lg.HolderUpdate()
+	})
 	return errs.Success()
 }

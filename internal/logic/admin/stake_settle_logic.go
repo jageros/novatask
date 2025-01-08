@@ -3,6 +3,7 @@ package admin
 import (
 	"context"
 	"github.com/zeromicro/go-zero/core/logx"
+	"github.com/zeromicro/go-zero/core/threading"
 	"nova_task/internal/logic/nft"
 	"nova_task/internal/pkg/errs"
 	"nova_task/internal/svc"
@@ -24,7 +25,10 @@ func NewStakeSettleLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Stake
 }
 
 func (l *StakeSettleLogic) StakeSettle() error {
-	lg := nft.NewStakeSettleLogic(l.ctx, l.svcCtx)
-	lg.StakeSettle()
+	threading.GoSafe(func() {
+		lg := nft.NewStakeSettleLogic(context.Background(), l.svcCtx)
+		lg.StakeSettle()
+	})
+
 	return errs.Success()
 }
