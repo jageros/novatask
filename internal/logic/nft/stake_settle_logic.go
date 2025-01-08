@@ -29,7 +29,8 @@ func (l *StakeSettleLogic) StakeSettle() {
 		logx.Errorw("get nft stake task open date failed", logx.Field("err", err))
 		return
 	}
-	end = end.AddDate(0, 0, 1).Add(-time.Second)
+	start = start.AddDate(0, 0, 1)
+	end = end.AddDate(0, 0, 1)
 	now := time.Now()
 	if now.Before(start) || now.After(end) {
 		logx.Infow("now is not in the date range", logx.Field("now", now), logx.Field("start", start), logx.Field("end", end))
