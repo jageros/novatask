@@ -63,6 +63,15 @@ type StakeNftList struct {
 	TokenIds []string `json:"token_ids"`        // nft列表
 }
 
+type StakeReward struct {
+	Date   string  `json:"date"`   // 日期
+	Reward float64 `json:"reward"` // 当日发放奖励
+}
+
+type StakeRewardList struct {
+	RewardList []StakeReward `json:"reward_list"`
+}
+
 type StakeTaskDetail struct {
 	StartDate          string  `json:"start_date"`          // 开始日期
 	EndDate            string  `json:"end_date"`            // 结束日期
@@ -70,6 +79,7 @@ type StakeTaskDetail struct {
 	ProduceTokensToday float64 `json:"produce_token_today"` // 今日产出代币
 	GameBonus          int     `json:"game_bonus"`          // 游戏加成比率
 	CanReceiveTokens   float64 `json:"can_receive_tokens"`  // 可领取代币数量
+	TotalIncomeTokens  float64 `json:"total_income_tokens"` // 累计收益
 }
 
 type Task struct {

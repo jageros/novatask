@@ -44,7 +44,7 @@ service novatask {
 	@handler UnStakeNft
 	post /nft/unstake (UnStakeNftReq)
 
-	@doc "软质押任务奖励发放列表"
+	@doc "质押奖励发放列表"
 	@handler StakeRewardList
 	get /nft/stake_reward returns (StakeRewardList)
 }
@@ -114,6 +114,7 @@ type StakeTaskDetail {
 	ProduceTokensToday float64 `json:"produce_token_today"` // 今日产出代币
 	GameBonus          int     `json:"game_bonus"` // 游戏加成比率
 	CanReceiveTokens   float64 `json:"can_receive_tokens"` // 可领取代币数量
+	TotalIncomeTokens  float64 `json:"total_income_tokens"` // 累计收益
 }
 
 // UserNft 用户NFT
@@ -143,5 +144,14 @@ type StakeNftList {
 // UnStakeNftReq 取消质押请求参数
 type UnStakeNftReq {
 	TokenId string `json:"token_id"` // nftID
+}
+
+type StakeReward {
+	Date   string  `json:"date"` // 日期
+	Reward float64 `json:"reward"` // 当日发放奖励
+}
+
+type StakeRewardList {
+	RewardList []StakeReward `json:"reward_list"`
 }
 

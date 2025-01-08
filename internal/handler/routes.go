@@ -108,6 +108,12 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 				Handler: task.StakeNftHandler(serverCtx),
 			},
 			{
+				// 质押奖励发放列表
+				Method:  http.MethodGet,
+				Path:    "/nft/stake_reward",
+				Handler: task.StakeRewardListHandler(serverCtx),
+			},
+			{
 				// 取消质押NFT
 				Method:  http.MethodPost,
 				Path:    "/nft/unstake",
