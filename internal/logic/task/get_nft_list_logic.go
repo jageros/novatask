@@ -48,7 +48,7 @@ func (l *GetNftListLogic) GetNftList(req *types.GetNftListReq) (*types.UserNftLi
 		var hasStake bool
 		var stakeAt string
 		var roleId uint64
-		nft, err := l.svcCtx.StakeNftModel.FindOneByUidTokenId(l.ctx, uid, token)
+		nft, err := l.svcCtx.StakeNftModel.FindOneByTokenId(l.ctx, token)
 		if err == nil {
 			hasStake = nft.State == 1
 			if hasStake {

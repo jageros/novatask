@@ -37,13 +37,17 @@ type (
 	}
 
 	NhTaskNftStakeLog struct {
-		Id        uint      `db:"id"`
-		Uid       uint      `db:"uid"`        // 用户钱包
-		RoleId    uint64    `db:"role_id"`    // 角色id
-		TokenId   string    `db:"token_id"`   // token id
-		Operate   int8      `db:"operate"`    // 状态：1质押， 2取消质押, 3转出
-		CreatedAt time.Time `db:"created_at"` // 创建时间
-		UpdatedAt time.Time `db:"updated_at"` // 修改时间
+		Id             uint         `db:"id"`
+		Uid            uint         `db:"uid"`             // 用户钱包
+		RoleId         uint64       `db:"role_id"`         // 角色id
+		TokenId        string       `db:"token_id"`        // token id
+		Operate        int8         `db:"operate"`         // 状态：1质押， 2取消质押, 3转出
+		CallbackStatus int8         `db:"callback_status"` // 下发通知状态:0未通知,1已通知,2通知异常
+		CallbackNum    int          `db:"callback_num"`    // 发送通知次数
+		CallbackAt     sql.NullTime `db:"callback_at"`     // 发送通知最新时间
+		CallbackRemark string       `db:"callback_remark"` // 通知回调备注
+		CreatedAt      time.Time    `db:"created_at"`      // 创建时间
+		UpdatedAt      time.Time    `db:"updated_at"`      // 修改时间
 	}
 )
 
@@ -75,14 +79,14 @@ func (m *defaultNhTaskNftStakeLogModel) FindOne(ctx context.Context, id uint) (*
 }
 
 func (m *defaultNhTaskNftStakeLogModel) Insert(ctx context.Context, data *NhTaskNftStakeLog) (sql.Result, error) {
-	query := fmt.Sprintf("insert into %s (%s) values (?, ?, ?, ?)", m.table, nhTaskNftStakeLogRowsExpectAutoSet)
-	ret, err := m.conn.ExecCtx(ctx, query, data.Uid, data.RoleId, data.TokenId, data.Operate)
+	query := fmt.Sprintf("insert into %s (%s) values (?, ?, ?, ?, ?, ?, ?, ?)", m.table, nhTaskNftStakeLogRowsExpectAutoSet)
+	ret, err := m.conn.ExecCtx(ctx, query, data.Uid, data.RoleId, data.TokenId, data.Operate, data.CallbackStatus, data.CallbackNum, data.CallbackAt, data.CallbackRemark)
 	return ret, err
 }
 
 func (m *defaultNhTaskNftStakeLogModel) Update(ctx context.Context, data *NhTaskNftStakeLog) error {
 	query := fmt.Sprintf("update %s set %s where `id` = ?", m.table, nhTaskNftStakeLogRowsWithPlaceHolder)
-	_, err := m.conn.ExecCtx(ctx, query, data.Uid, data.RoleId, data.TokenId, data.Operate, data.Id)
+	_, err := m.conn.ExecCtx(ctx, query, data.Uid, data.RoleId, data.TokenId, data.Operate, data.CallbackStatus, data.CallbackNum, data.CallbackAt, data.CallbackRemark, data.Id)
 	return err
 }
 

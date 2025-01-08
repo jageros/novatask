@@ -13,6 +13,14 @@ service novatask {
 	@doc "执行发放奖励操作"
 	@handler SendEmailReward
 	get /email_reward
+
+	@doc "软质压手动结算"
+	@handler StakeSettle
+	get /stake_settle
+
+	@doc "NFT持有者更新"
+	@handler NftHolderUpdate
+	get /nft_holder_update
 }
 
 type EmailReward {

@@ -25,4 +25,6 @@ const (
 	ErrNotBindWallet      Reason = 20004 // 未绑定钱包
 	ErrTaskOpenDateNotSet Reason = 20005 // 任务开放时间未设置
 	ErrTaskConfNotSet     Reason = 20006 // 任务配置未设置
+	ErrUserNotFound       Reason = 20007 // 用户不存在
+	ErrNftNotBelongToUser Reason = 20008 // NFT不属于用户
 )

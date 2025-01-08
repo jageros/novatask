@@ -27,7 +27,7 @@ type (
 	nhTaskNftStakeModel interface {
 		Insert(ctx context.Context, data *NhTaskNftStake) (sql.Result, error)
 		FindOne(ctx context.Context, id uint) (*NhTaskNftStake, error)
-		FindOneByUidTokenId(ctx context.Context, uid uint, tokenId string) (*NhTaskNftStake, error)
+		FindOneByTokenId(ctx context.Context, tokenId string) (*NhTaskNftStake, error)
 		Update(ctx context.Context, data *NhTaskNftStake) error
 		Delete(ctx context.Context, id uint) error
 	}
@@ -41,6 +41,7 @@ type (
 		Id        uint      `db:"id"`
 		Uid       uint      `db:"uid"`        // 用户钱包
 		RoleId    uint64    `db:"role_id"`    // 角色id
+		Type      int8      `db:"type"`       // 类型：0=小塔罗，1=大塔罗
 		TokenId   string    `db:"token_id"`   // token id
 		State     int8      `db:"state"`      // 状态：1质押中， 0已取消质押
 		CreatedAt time.Time `db:"created_at"` // 创建时间
@@ -75,10 +76,10 @@ func (m *defaultNhTaskNftStakeModel) FindOne(ctx context.Context, id uint) (*NhT
 	}
 }
 
-func (m *defaultNhTaskNftStakeModel) FindOneByUidTokenId(ctx context.Context, uid uint, tokenId string) (*NhTaskNftStake, error) {
+func (m *defaultNhTaskNftStakeModel) FindOneByTokenId(ctx context.Context, tokenId string) (*NhTaskNftStake, error) {
 	var resp NhTaskNftStake
-	query := fmt.Sprintf("select %s from %s where `uid` = ? and `token_id` = ? limit 1", nhTaskNftStakeRows, m.table)
-	err := m.conn.QueryRowCtx(ctx, &resp, query, uid, tokenId)
+	query := fmt.Sprintf("select %s from %s where `token_id` = ? limit 1", nhTaskNftStakeRows, m.table)
+	err := m.conn.QueryRowCtx(ctx, &resp, query, tokenId)
 	switch err {
 	case nil:
 		return &resp, nil
@@ -90,14 +91,14 @@ func (m *defaultNhTaskNftStakeModel) FindOneByUidTokenId(ctx context.Context, ui
 }
 
 func (m *defaultNhTaskNftStakeModel) Insert(ctx context.Context, data *NhTaskNftStake) (sql.Result, error) {
-	query := fmt.Sprintf("insert into %s (%s) values (?, ?, ?, ?)", m.table, nhTaskNftStakeRowsExpectAutoSet)
-	ret, err := m.conn.ExecCtx(ctx, query, data.Uid, data.RoleId, data.TokenId, data.State)
+	query := fmt.Sprintf("insert into %s (%s) values (?, ?, ?, ?, ?)", m.table, nhTaskNftStakeRowsExpectAutoSet)
+	ret, err := m.conn.ExecCtx(ctx, query, data.Uid, data.RoleId, data.Type, data.TokenId, data.State)
 	return ret, err
 }
 
 func (m *defaultNhTaskNftStakeModel) Update(ctx context.Context, newData *NhTaskNftStake) error {
 	query := fmt.Sprintf("update %s set %s where `id` = ?", m.table, nhTaskNftStakeRowsWithPlaceHolder)
-	_, err := m.conn.ExecCtx(ctx, query, newData.Uid, newData.RoleId, newData.TokenId, newData.State, newData.Id)
+	_, err := m.conn.ExecCtx(ctx, query, newData.Uid, newData.RoleId, newData.Type, newData.TokenId, newData.State, newData.Id)
 	return err
 }
 

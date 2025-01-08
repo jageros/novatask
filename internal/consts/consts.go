@@ -7,4 +7,5 @@ const (
 	NftStakeTaskConf      = "nft_stake_task_conf"
 	CarvApiKey            = "carv_api_key"
 	AdminSecret           = "admin_secret"
+	NftHolderApiConf      = "nft_holder_api_conf"
 )

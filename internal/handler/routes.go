@@ -31,6 +31,18 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 					Path:    "/email_reward",
 					Handler: admin.SendEmailRewardHandler(serverCtx),
 				},
+				{
+					// NFT持有者更新
+					Method:  http.MethodGet,
+					Path:    "/nft_holder_update",
+					Handler: admin.NftHolderUpdateHandler(serverCtx),
+				},
+				{
+					// 软质压手动结算
+					Method:  http.MethodGet,
+					Path:    "/stake_settle",
+					Handler: admin.StakeSettleHandler(serverCtx),
+				},
 			}...,
 		),
 		rest.WithPrefix("/gapi/admin"),

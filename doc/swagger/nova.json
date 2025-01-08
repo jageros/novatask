@@ -54,6 +54,36 @@
         ]
       }
     },
+    "/gapi/admin/nft_holder_update": {
+      "get": {
+        "summary": "NFT持有者更新",
+        "operationId": "NftHolderUpdate",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {}
+          }
+        },
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/gapi/admin/stake_settle": {
+      "get": {
+        "summary": "软质压手动结算",
+        "operationId": "StakeSettle",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {}
+          }
+        },
+        "tags": [
+          "admin"
+        ]
+      }
+    },
     "/gapi/carv/bind_role": {
       "get": {
         "summary": "下载并绑定Castile游戏角色",

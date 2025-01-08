@@ -43,6 +43,7 @@ CREATE TABLE `nh_task_nft_stake`
     `uid`        int unsigned    NOT NULL COMMENT '用户钱包',
     `role_id`    bigint unsigned NOT NULL COMMENT '角色id',
     `token_id`   varchar(32)     NOT NULL COMMENT 'token id',
+    `type`       tinyint(4)      NOT NULL DEFAULT '0' COMMENT '类型：0=小塔罗，1=大塔罗',
     `state`      tinyint         NOT NULL DEFAULT 0 COMMENT '状态：1质押中， 0已取消质押',
     `created_at` timestamp       NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
     `updated_at` timestamp       NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '修改时间',
@@ -52,14 +53,19 @@ CREATE TABLE `nh_task_nft_stake`
 
 CREATE TABLE `nh_task_nft_stake_log`
 (
-    `id`         int unsigned    NOT NULL AUTO_INCREMENT,
-    `uid`        int unsigned    NOT NULL COMMENT '用户钱包',
-    `role_id`    bigint unsigned NOT NULL COMMENT '角色id',
-    `token_id`   varchar(32)     NOT NULL COMMENT 'token id',
-    `operate`    tinyint         NOT NULL DEFAULT 0 COMMENT '状态：1质押， 2取消质押, 3转出',
-    `created_at` timestamp       NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
-    `updated_at` timestamp       NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '修改时间',
-    PRIMARY KEY (`id`)
+    `id`              int(10) unsigned    NOT NULL AUTO_INCREMENT,
+    `uid`             int(10) unsigned    NOT NULL DEFAULT '0' COMMENT '用户钱包',
+    `role_id`         bigint(20) unsigned NOT NULL DEFAULT '0' COMMENT '角色id',
+    `token_id`        varchar(32)         NOT NULL COMMENT 'token id',
+    `operate`         tinyint(4)          NOT NULL DEFAULT '0' COMMENT '状态：1质押， 2取消质押, 3转出',
+    `callback_status` tinyint(1)          NOT NULL DEFAULT '0' COMMENT '下发通知状态:0未通知,1已通知,2通知异常',
+    `callback_num`    int(10)             NOT NULL DEFAULT '0' COMMENT '发送通知次数',
+    `callback_at`     timestamp           NULL     DEFAULT NULL COMMENT '发送通知最新时间',
+    `callback_remark` varchar(255)        NOT NULL DEFAULT '' COMMENT '通知回调备注',
+    `created_at`      timestamp           NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+    `updated_at`      timestamp           NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '修改时间',
+    PRIMARY KEY (`id`),
+    KEY `callback_status` (`callback_status`) USING BTREE
 ) COMMENT ='nft质押日志表';
 
 CREATE TABLE `nh_task_nft_stake_reward`
