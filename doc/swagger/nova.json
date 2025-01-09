@@ -99,12 +99,30 @@
         "parameters": [
           {
             "name": "x-api-key",
+            "description": " x-api-key",
             "in": "header",
             "required": true,
             "type": "string"
           },
           {
+            "name": "begin_time",
+            "description": "begin_time",
+            "in": "query",
+            "required": true,
+            "type": "integer",
+            "format": "int64"
+          },
+          {
+            "name": "end_time",
+            "description": " end_time",
+            "in": "query",
+            "required": true,
+            "type": "integer",
+            "format": "int64"
+          },
+          {
             "name": "email",
+            "description": " email",
             "in": "query",
             "required": true,
             "type": "string"
@@ -133,12 +151,30 @@
         "parameters": [
           {
             "name": "x-api-key",
+            "description": " x-api-key",
             "in": "header",
             "required": true,
             "type": "string"
           },
           {
+            "name": "begin_time",
+            "description": "begin_time",
+            "in": "query",
+            "required": true,
+            "type": "integer",
+            "format": "int64"
+          },
+          {
+            "name": "end_time",
+            "description": " end_time",
+            "in": "query",
+            "required": true,
+            "type": "integer",
+            "format": "int64"
+          },
+          {
             "name": "email",
+            "description": " email",
             "in": "query",
             "required": true,
             "type": "string"
@@ -167,12 +203,30 @@
         "parameters": [
           {
             "name": "x-api-key",
+            "description": " x-api-key",
             "in": "header",
             "required": true,
             "type": "string"
           },
           {
+            "name": "begin_time",
+            "description": "begin_time",
+            "in": "query",
+            "required": true,
+            "type": "integer",
+            "format": "int64"
+          },
+          {
+            "name": "end_time",
+            "description": " end_time",
+            "in": "query",
+            "required": true,
+            "type": "integer",
+            "format": "int64"
+          },
+          {
             "name": "email",
+            "description": " email",
             "in": "query",
             "required": true,
             "type": "string"
@@ -186,7 +240,7 @@
         ]
       }
     },
-    "/gapi/carv/unlock_chapter": {
+    "/gapi/carv/unlock_chapter/{chapter}": {
       "get": {
         "summary": "游戏主线解锁第x章节",
         "operationId": "UnlockChapter",
@@ -200,23 +254,40 @@
         },
         "parameters": [
           {
+            "name": "chapter",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
             "name": "x-api-key",
+            "description": " x-api-key",
             "in": "header",
             "required": true,
             "type": "string"
           },
           {
-            "name": "email",
-            "in": "query",
-            "required": true,
-            "type": "string"
-          },
-          {
-            "name": "chapter",
+            "name": "begin_time",
+            "description": "begin_time",
             "in": "query",
             "required": true,
             "type": "integer",
-            "format": "int32"
+            "format": "int64"
+          },
+          {
+            "name": "end_time",
+            "description": " end_time",
+            "in": "query",
+            "required": true,
+            "type": "integer",
+            "format": "int64"
+          },
+          {
+            "name": "email",
+            "description": " email",
+            "in": "query",
+            "required": true,
+            "type": "string"
           }
         ],
         "tags": [
@@ -547,12 +618,25 @@
     "EmailKey": {
       "type": "object",
       "properties": {
+        "begin_time": {
+          "type": "integer",
+          "format": "int64",
+          "description": "begin_time"
+        },
+        "end_time": {
+          "type": "integer",
+          "format": "int64",
+          "description": " end_time"
+        },
         "email": {
-          "type": "string"
+          "type": "string",
+          "description": " email"
         }
       },
       "title": "EmailKey",
       "required": [
+        "begin_time",
+        "end_time",
         "email"
       ]
     },
@@ -902,18 +986,26 @@
     "UnlockChapterReq": {
       "type": "object",
       "properties": {
-        "email": {
-          "type": "string"
-        },
-        "chapter": {
+        "begin_time": {
           "type": "integer",
-          "format": "int32"
+          "format": "int64",
+          "description": "begin_time"
+        },
+        "end_time": {
+          "type": "integer",
+          "format": "int64",
+          "description": " end_time"
+        },
+        "email": {
+          "type": "string",
+          "description": " email"
         }
       },
       "title": "UnlockChapterReq",
       "required": [
-        "email",
-        "chapter"
+        "begin_time",
+        "end_time",
+        "email"
       ]
     },
     "UserNft": {

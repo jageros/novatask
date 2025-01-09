@@ -73,7 +73,7 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 				{
 					// 游戏主线解锁第x章节
 					Method:  http.MethodGet,
-					Path:    "/unlock_chapter",
+					Path:    "/unlock_chapter/:chapter",
 					Handler: carv.UnlockChapterHandler(serverCtx),
 				},
 			}...,
