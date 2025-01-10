@@ -9,6 +9,8 @@ const (
 	NftStakeTaskDate      = "nft_stake_task_date"
 	NftStakeTaskConf      = "nft_stake_task_conf"
 	CarvApiKey            = "carv_api_key"
+	Game7ApiKey           = "game7_api_key"
+	KgenApiKey            = "kgen_api_key"
 	AdminSecret           = "admin_secret"
 	NftHolderApiConf      = "nft_holder_api_conf"
 )

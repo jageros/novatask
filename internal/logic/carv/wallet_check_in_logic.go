@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"github.com/spf13/cast"
+	"nova_task/internal/consts"
 	"nova_task/internal/model"
 	"nova_task/internal/pkg/errs"
 	"time"
@@ -50,7 +51,7 @@ func (l *WalletCheckInLogic) WalletCheckIn(req *types.EmailKey) *types.CarvResul
 		}
 	}
 
-	shareId := l.svcCtx.ConfigModel.GetCarvIoInviterId(l.ctx)
+	shareId := l.svcCtx.ConfigModel.GetInviterId(l.ctx, consts.CarvIoInviterId)
 
 	if pb.ShareUid != shareId {
 		return &types.CarvResult{

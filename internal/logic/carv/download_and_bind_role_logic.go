@@ -3,6 +3,7 @@ package carv
 import (
 	"context"
 	"errors"
+	"nova_task/internal/consts"
 	"nova_task/internal/model"
 	"nova_task/internal/pkg/errs"
 	"nova_task/internal/svc"
@@ -45,7 +46,7 @@ func (l *DownloadAndBindRoleLogic) DownloadAndBindRole(req *types.EmailKey) *typ
 		}}
 	}
 
-	shareId := l.svcCtx.ConfigModel.GetCarvIoInviterId(l.ctx)
+	shareId := l.svcCtx.ConfigModel.GetInviterId(l.ctx, consts.CarvIoInviterId)
 	if pb.ShareUid != shareId || pb.IsCreateRole == 0 {
 		return &types.CarvResult{
 			Result: &types.Result{IsValid: false},

@@ -3,6 +3,7 @@ package carv
 import (
 	"context"
 	"errors"
+	"nova_task/internal/consts"
 	"nova_task/internal/model"
 	"nova_task/internal/pkg/errs"
 
@@ -48,7 +49,7 @@ func (l *UnlockChapterLogic) UnlockChapter(req *types.UnlockChapterReq) *types.C
 		}
 	}
 
-	shareId := l.svcCtx.ConfigModel.GetCarvIoInviterId(l.ctx)
+	shareId := l.svcCtx.ConfigModel.GetInviterId(l.ctx, consts.CarvIoInviterId)
 
 	if pb.ShareUid != shareId {
 		return &types.CarvResult{

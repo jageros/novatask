@@ -8,6 +8,7 @@ import (
 
 	admin "nova_task/internal/handler/admin"
 	carv "nova_task/internal/handler/carv"
+	game7 "nova_task/internal/handler/game7"
 	task "nova_task/internal/handler/task"
 	"nova_task/internal/svc"
 
@@ -79,6 +80,21 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 			}...,
 		),
 		rest.WithPrefix("/gapi/carv"),
+	)
+
+	server.AddRoutes(
+		rest.WithMiddlewares(
+			[]rest.Middleware{serverCtx.Game7ApiKeyCheck},
+			[]rest.Route{
+				{
+					// Game7任务完成检查
+					Method:  http.MethodGet,
+					Path:    "/task",
+					Handler: game7.Game7TaskCheckHandler(serverCtx),
+				},
+			}...,
+		),
+		rest.WithPrefix("/gapi/game7"),
 	)
 
 	server.AddRoutes(
