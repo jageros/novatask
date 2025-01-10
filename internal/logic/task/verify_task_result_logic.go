@@ -40,7 +40,7 @@ func (l *VerifyTaskResultLogic) VerifyTaskResult(req *types.VerifyTaskResultReq)
 		return nil, errs.New(errs.ErrDatabaseOperate, err)
 	}
 	var taskSeq int
-	if task.Type == model.TASKTYPE_DAILY_PAY {
+	if task.Type == model.TASKTYPE_DAILY_PAY || task.Type == model.TASKTYPE_AMBASSADOR_TASK {
 		taskSeq = cast.ToInt(time.Now().Format("20060102"))
 	}
 	tp, err := l.svcCtx.TaskProgressModel.FindOneByUidTaskIdTaskSeq(l.ctx, uid, task.Id, taskSeq)

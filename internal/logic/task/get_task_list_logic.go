@@ -76,7 +76,7 @@ func (l *GetTaskListLogic) GetTaskList(uid int, req *types.GetTaskListReq) (*typ
 	for _, t := range tasks {
 		// 任务序列号
 		taskSeq := 0
-		if t.Type == model.TASKTYPE_DAILY_PAY {
+		if t.Type == model.TASKTYPE_DAILY_PAY || t.Type == model.TASKTYPE_AMBASSADOR_TASK {
 			taskSeq = cast.ToInt(time.Now().Format("20060102"))
 		}
 		// 读取任务完成状态
