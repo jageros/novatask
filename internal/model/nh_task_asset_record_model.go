@@ -16,7 +16,7 @@ type (
 	// and implement the added methods in customNhTaskAssetRecordModel.
 	NhTaskAssetRecordModel interface {
 		nhTaskAssetRecordModel
-		withSession(session sqlx.Session) NhTaskAssetRecordModel
+		WithSession(session sqlx.Session) NhTaskAssetRecordModel
 	}
 
 	customNhTaskAssetRecordModel struct {
@@ -31,7 +31,7 @@ func NewNhTaskAssetRecordModel(conn sqlx.SqlConn) NhTaskAssetRecordModel {
 	}
 }
 
-func (m *customNhTaskAssetRecordModel) withSession(session sqlx.Session) NhTaskAssetRecordModel {
+func (m *customNhTaskAssetRecordModel) WithSession(session sqlx.Session) NhTaskAssetRecordModel {
 	return NewNhTaskAssetRecordModel(sqlx.NewSqlConnFromSession(session))
 }
 
