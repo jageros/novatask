@@ -14,3 +14,12 @@ const (
 	AdminSecret           = "admin_secret"
 	NftHolderApiConf      = "nft_holder_api_conf"
 )
+
+type AssetType string
+
+const (
+	AssetType_Points       AssetType = "points"
+	AssetType_Keys         AssetType = "keys"
+	AssetType_Castile      AssetType = "castile"
+	AssetType_Elite_Points AssetType = "elite_points"
+)
