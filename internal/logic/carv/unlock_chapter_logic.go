@@ -32,6 +32,30 @@ func (l *UnlockChapterLogic) UnlockChapter(req *types.UnlockChapterReq) *types.C
 	if errResult != nil {
 		return errResult
 	}
+
+	pb, err := l.svcCtx.PromoteBindModel.FindOneByInvitedUid(l.ctx, uid)
+	if err != nil {
+		if !errors.Is(err, model.ErrNotFound) {
+			return &types.CarvResult{
+				Error: &types.Error{
+					Code:    int(errs.ErrDatabaseOperate),
+					Message: "system error",
+				},
+			}
+		}
+		return &types.CarvResult{
+			Result: &types.Result{IsValid: false},
+		}
+	}
+
+	shareId := l.svcCtx.ConfigModel.GetCarvIoInviterId(l.ctx)
+
+	if pb.ShareUid != shareId {
+		return &types.CarvResult{
+			Result: &types.Result{IsValid: false},
+		}
+	}
+
 	gp, err := l.svcCtx.GameReportModel.FindOneByUid(l.ctx, uid)
 	if err != nil {
 		if !errors.Is(err, model.ErrNotFound) {
