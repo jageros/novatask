@@ -78,6 +78,7 @@ func (l *HolderUpdateLogic) HolderUpdate() {
 				value = balance - nft.Balance
 				nft.Balance = balance
 				nft.UpdateSeq = updateSeq
+				nft.Address = o.OwnerAddress
 				err = l.svcCtx.NftHolderModel.Update(l.ctx, nft)
 			}
 
