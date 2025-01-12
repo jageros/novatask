@@ -21,6 +21,10 @@ service novatask {
 	@doc "NFT持有者更新"
 	@handler NftHolderUpdate
 	get /nft_holder_update
+
+	@doc "修正 NFT 质押者"
+	@handler FixNftStaker
+	get /fix_nft_staker
 }
 
 type EmailReward {

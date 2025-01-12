@@ -33,6 +33,12 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 					Handler: admin.SendEmailRewardHandler(serverCtx),
 				},
 				{
+					// 修正 NFT 质押者
+					Method:  http.MethodGet,
+					Path:    "/fix_nft_staker",
+					Handler: admin.FixNftStakerHandler(serverCtx),
+				},
+				{
 					// NFT持有者更新
 					Method:  http.MethodGet,
 					Path:    "/nft_holder_update",

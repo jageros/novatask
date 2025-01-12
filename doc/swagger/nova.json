@@ -54,6 +54,21 @@
         ]
       }
     },
+    "/gapi/admin/fix_nft_staker": {
+      "get": {
+        "summary": "修正 NFT 质押者",
+        "operationId": "FixNftStaker",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {}
+          }
+        },
+        "tags": [
+          "admin"
+        ]
+      }
+    },
     "/gapi/admin/nft_holder_update": {
       "get": {
         "summary": "NFT持有者更新",
