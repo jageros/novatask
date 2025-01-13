@@ -4,6 +4,7 @@ import "task.api"
 import "carv.api"
 import "admin.api"
 import "game7.api"
+import "kgen.api"
 
 info (
 	desc:   "nova api"

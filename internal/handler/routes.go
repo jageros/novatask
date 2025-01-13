@@ -9,6 +9,7 @@ import (
 	admin "nova_task/internal/handler/admin"
 	carv "nova_task/internal/handler/carv"
 	game7 "nova_task/internal/handler/game7"
+	kgen "nova_task/internal/handler/kgen"
 	task "nova_task/internal/handler/task"
 	"nova_task/internal/svc"
 
@@ -107,6 +108,21 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 			}...,
 		),
 		rest.WithPrefix("/gapi/game7"),
+	)
+
+	server.AddRoutes(
+		rest.WithMiddlewares(
+			[]rest.Middleware{serverCtx.KGeNApiKeyCheck},
+			[]rest.Route{
+				{
+					// KGeN任务完成检查
+					Method:  http.MethodGet,
+					Path:    "/task",
+					Handler: kgen.KGeNTaskCheckHandler(serverCtx),
+				},
+			}...,
+		),
+		rest.WithPrefix("/gapi/kgen"),
 	)
 
 	server.AddRoutes(
