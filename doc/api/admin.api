@@ -16,7 +16,7 @@ service novatask {
 
 	@doc "软质压手动结算"
 	@handler StakeSettle
-	get /stake_settle
+	get /stake_settle (StakeSettleReq)
 
 	@doc "NFT持有者更新"
 	@handler NftHolderUpdate
@@ -32,5 +32,9 @@ type EmailReward {
 	RewardType string  `json:"reward_type"` // 奖励类型： points， elite_points， castile， keys
 	Value      float64 `json:"value"` // 数量
 	Remark     string  `json:"remark"` // 备注
+}
+
+type StakeSettleReq {
+	Date string `form:"date"`
 }
 

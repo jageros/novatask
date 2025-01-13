@@ -94,8 +94,19 @@
             "schema": {}
           }
         },
+        "parameters": [
+          {
+            "name": "date",
+            "in": "query",
+            "required": true,
+            "type": "string"
+          }
+        ],
         "tags": [
           "admin"
+        ],
+        "consumes": [
+          "multipart/form-data"
         ]
       }
     },
@@ -930,6 +941,18 @@
       "title": "StakeRewardList",
       "required": [
         "reward_list"
+      ]
+    },
+    "StakeSettleReq": {
+      "type": "object",
+      "properties": {
+        "date": {
+          "type": "string"
+        }
+      },
+      "title": "StakeSettleReq",
+      "required": [
+        "date"
       ]
     },
     "StakeTaskDetail": {

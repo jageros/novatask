@@ -89,6 +89,10 @@ type StakeRewardList struct {
 	RewardList []StakeReward `json:"reward_list"`
 }
 
+type StakeSettleReq struct {
+	Date string `form:"date"`
+}
+
 type StakeTaskDetail struct {
 	StartDate          string  `json:"start_date"`          // 开始日期
 	EndDate            string  `json:"end_date"`            // 结束日期
