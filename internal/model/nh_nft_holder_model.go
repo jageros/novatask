@@ -7,6 +7,7 @@ import (
 	"github.com/zeromicro/go-zero/core/logx"
 	"github.com/zeromicro/go-zero/core/stores/sqlc"
 	"github.com/zeromicro/go-zero/core/stores/sqlx"
+	"strings"
 )
 
 var _ NhNftHolderModel = (*customNhNftHolderModel)(nil)
@@ -21,6 +22,7 @@ type (
 		DeleteOtherUpdateSeq(ctx context.Context, updateSeq int) error
 		FindTokensByAddress(ctx context.Context, address string) ([]string, error)
 		HoldNft(ctx context.Context, uid uint) bool
+		FindTokensByAddresses(ctx context.Context, addresses []string) ([]*NhNftHolder, error)
 	}
 
 	customNhNftHolderModel struct {
@@ -45,6 +47,24 @@ func (m *customNhNftHolderModel) FindTokensByAddress(ctx context.Context, addres
 	query := fmt.Sprintf("select `token_id` from %s where `address` = ?", m.table)
 	var tokens []string
 	err := m.conn.QueryRowsCtx(ctx, &tokens, query, address)
+	if err != nil && !errors.Is(err, sqlx.ErrNotFound) {
+		return nil, err
+	}
+	return tokens, nil
+}
+
+func (m *customNhNftHolderModel) FindTokensByAddresses(ctx context.Context, addresses []string) ([]*NhNftHolder, error) {
+	// 生成占位符
+	placeholders := make([]string, len(addresses))
+	args := make([]interface{}, len(addresses))
+
+	for i, val := range addresses {
+		placeholders[i] = "?"
+		args[i] = val
+	}
+	query := fmt.Sprintf("select %s from %s where `address` in (%s)", nhNftHolderRows, m.table, strings.Join(placeholders, ","))
+	var tokens []*NhNftHolder
+	err := m.conn.QueryRowsCtx(ctx, &tokens, query, args...)
 	if err != nil && !errors.Is(err, sqlx.ErrNotFound) {
 		return nil, err
 	}

@@ -75,6 +75,10 @@ type Result struct {
 	IsValid bool `json:"isValid"`
 }
 
+type StakeByAddressReq struct {
+	Address []string `json:"address"`
+}
+
 type StakeNftList struct {
 	RoleId   uint64   `json:"role_id,optional"` // 角色id
 	TokenIds []string `json:"token_ids"`        // nft列表

@@ -45,6 +45,12 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 					Handler: admin.NftHolderUpdateHandler(serverCtx),
 				},
 				{
+					// 根据地址修复质押
+					Method:  http.MethodPost,
+					Path:    "/stake_by_address",
+					Handler: admin.StakeByAddressHandler(serverCtx),
+				},
+				{
 					// 软质压手动结算
 					Method:  http.MethodGet,
 					Path:    "/stake_settle",

@@ -25,6 +25,10 @@ service novatask {
 	@doc "修正 NFT 质押者"
 	@handler FixNftStaker
 	get /fix_nft_staker
+
+	@doc "根据地址修复质押"
+	@handler StakeByAddress
+	post /stake_by_address (StakeByAddressReq)
 }
 
 type EmailReward {
@@ -36,5 +40,9 @@ type EmailReward {
 
 type StakeSettleReq {
 	Date string `form:"date"`
+}
+
+type StakeByAddressReq {
+	Address []string `json:"address"`
 }
 
