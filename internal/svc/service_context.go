@@ -44,6 +44,7 @@ type ServiceContext struct {
 	EmailRewardModel        model.NhEmailRewardModel
 	AmbassadorModel         model.NhTaskAmbassadorModel
 	GameReportModel         model.NhGameReportModel
+	RoleModel               model.NhRoleModel
 
 	ApiKeyCheck      rest.Middleware
 	AdminSecretCheck rest.Middleware
@@ -82,6 +83,7 @@ func NewServiceContext(c config.Config) *ServiceContext {
 		EmailRewardModel:        model.NewNhEmailRewardModel(dbConn),
 		AmbassadorModel:         model.NewNhTaskAmbassadorModel(dbConn),
 		GameReportModel:         model.NewNhGameReportModel(dbConn),
+		RoleModel:               model.NewNhRoleModel(dbConn),
 
 		ApiKeyCheck:      middleware.NewApiKeyCheckMiddleware(configModel).Handle,
 		AdminSecretCheck: middleware.NewAdminSecretCheckMiddleware(configModel).Handle,
