@@ -18,17 +18,17 @@ Log:
 Auth: # js-sdk鉴权相关配置
   AccessSecret: "Mj2G%szYe&$MP@ytNv8JktQN1n5^cPq%" # 鉴权token密钥
 
-#MySql: # mysql相关配置
-#  Addr: "192.168.20.101:3306" # mysql地址
-#  User: "huangjie" # mysql用户
-#  Password: "jMDqPQM^a6hsAR" # mysql密码
-#  Database: "nova_home" # 数据库名
-
 MySql: # mysql相关配置
-  Addr: "127.0.0.1:3306" # mysql地址
-  User: "root" # mysql用户
-  Password: "123456" # mysql密码
+  Addr: "192.168.20.101:3306" # mysql地址
+  User: "huangjie" # mysql用户
+  Password: "jMDqPQM^a6hsAR" # mysql密码
   Database: "nova_home" # 数据库名
+
+#MySql: # mysql相关配置
+#  Addr: "127.0.0.1:3306" # mysql地址
+#  User: "root" # mysql用户
+#  Password: "123456" # mysql密码
+#  Database: "nova_home" # 数据库名
 
 Redis:
   Host: "127.0.0.1:6379"

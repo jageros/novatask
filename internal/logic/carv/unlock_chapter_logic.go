@@ -37,6 +37,7 @@ func (l *UnlockChapterLogic) UnlockChapter(req *types.UnlockChapterReq) *types.C
 	pb, err := l.svcCtx.PromoteBindModel.FindOneByInvitedUid(l.ctx, uid)
 	if err != nil {
 		if !errors.Is(err, model.ErrNotFound) {
+			l.Errorw("find promote bind error", logx.Field("err", err), logx.Field("email", req.Email))
 			return &types.CarvResult{
 				Error: &types.Error{
 					Code:    int(errs.ErrDatabaseOperate),
@@ -50,25 +51,23 @@ func (l *UnlockChapterLogic) UnlockChapter(req *types.UnlockChapterReq) *types.C
 	}
 
 	shareId := l.svcCtx.ConfigModel.GetInviterId(l.ctx, consts.CarvIoInviterId)
-
 	if pb.ShareUid != shareId {
 		return &types.CarvResult{
 			Result: &types.Result{IsValid: false},
 		}
 	}
 
-	gp, err := l.svcCtx.GameReportModel.FindOneByUid(l.ctx, uid)
+	gp, err := l.svcCtx.GameReportModel.FindMaxByEmail(l.ctx, req.Email)
 	if err != nil {
-		if !errors.Is(err, model.ErrNotFound) {
-			return &types.CarvResult{
-				Error: &types.Error{
-					Code:    int(errs.ErrDatabaseOperate),
-					Message: "system error",
-				},
-			}
+		l.Errorw("find game report error", logx.Field("err", err), logx.Field("email", req.Email))
+		return &types.CarvResult{
+			Error: &types.Error{
+				Code:    int(errs.ErrDatabaseOperate),
+				Message: "system error",
+			},
 		}
-		return &types.CarvResult{Result: &types.Result{IsValid: false}}
 	}
+
 	if gp.Chapter >= req.Chapter {
 		return &types.CarvResult{Result: &types.Result{IsValid: true}}
 	}

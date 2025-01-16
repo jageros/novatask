@@ -68,7 +68,7 @@ func (l *Game7TaskCheckLogic) Game7TaskCheck(req *types.Game7TaskCheckReq) (*typ
 			return nil, errs.New(errs.ErrDatabaseOperate, err)
 		}
 	case 2, 3, 5, 6:
-		gp, err := l.svcCtx.GameReportModel.FindOneByUid(l.ctx, uid)
+		gp, err := l.svcCtx.GameReportModel.FindMaxByEmail(l.ctx, req.Email)
 		if err != nil {
 			if !errors.Is(err, model.ErrNotFound) {
 				return nil, errs.New(errs.ErrDatabaseOperate, err)
