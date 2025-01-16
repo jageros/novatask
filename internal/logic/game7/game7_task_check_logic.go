@@ -77,7 +77,7 @@ func (l *Game7TaskCheckLogic) Game7TaskCheck(req *types.Game7TaskCheckReq) (*typ
 		} else {
 			switch req.Type {
 			case 2:
-				isValid = gp.IsHaveTwoHero == 1
+				isValid = true
 			case 3:
 				isValid = gp.IsUsedSummon == 1
 			case 5:
