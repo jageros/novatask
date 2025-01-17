@@ -71,7 +71,7 @@ func (l *UnlockChapterLogic) UnlockChapter(req *types.UnlockChapterReq) *types.C
 		return &types.CarvResult{Result: &types.Result{IsValid: false}}
 	}
 
-	if gp.Chapter >= req.Chapter {
+	if gp.Chapter > req.Chapter {
 		return &types.CarvResult{Result: &types.Result{IsValid: true}}
 	}
 	return &types.CarvResult{Result: &types.Result{IsValid: false}}

@@ -83,7 +83,7 @@ func (l *Game7TaskCheckLogic) Game7TaskCheck(req *types.Game7TaskCheckReq) (*typ
 			case 5:
 				isValid = gp.IsHaveHero31 == 1
 			case 6:
-				isValid = gp.Chapter >= 1
+				isValid = gp.Chapter > 1
 			}
 		}
 	}
