@@ -22,6 +22,7 @@ const (
 	TASKTYPE_DAILY_PAY       = 9  // 每日支出任务
 	TASKTYPE_INVITE_USER     = 10 // 邀请任务
 	TASKTYPE_AMBASSADOR_TASK = 11 // 大使任务
+	TASKTYPE_TRUMP_HEAD      = 12 // trump_head
 )
 
 type (

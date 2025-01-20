@@ -571,7 +571,7 @@
         ]
       }
     },
-    "/gapi/task/v1/reward/{id}": {
+    "/gapi/task/v1/reward": {
       "get": {
         "summary": "领取任务奖励",
         "operationId": "GetTaskReward",
@@ -586,13 +586,26 @@
         "parameters": [
           {
             "name": "id",
-            "in": "path",
+            "description": " 任务ID",
+            "in": "query",
             "required": true,
-            "type": "string"
+            "type": "integer",
+            "format": "uint32"
+          },
+          {
+            "name": "role_id",
+            "description": " 游戏角色ID",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "format": "int64"
           }
         ],
         "tags": [
           "task"
+        ],
+        "consumes": [
+          "multipart/form-data"
         ],
         "security": [
           {
@@ -928,6 +941,25 @@
       "title": "GetTaskListResp",
       "required": [
         "tasks"
+      ]
+    },
+    "GetTaskRewardReq": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "format": "uint32",
+          "description": " 任务ID"
+        },
+        "role_id": {
+          "type": "integer",
+          "format": "int64",
+          "description": " 游戏角色ID"
+        }
+      },
+      "title": "GetTaskRewardReq",
+      "required": [
+        "id"
       ]
     },
     "GetTaskRewardResp": {
@@ -1271,10 +1303,6 @@
         "total_count",
         "finish_state"
       ]
-    },
-    "TaskIdPath": {
-      "type": "object",
-      "title": "TaskIdPath"
     },
     "UnStakeNftReq": {
       "type": "object",

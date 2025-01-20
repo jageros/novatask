@@ -76,7 +76,7 @@ func (l *VerifyTaskResultLogic) VerifyTaskResult(req *types.VerifyTaskResultReq)
 		}
 
 	case model.TASKTYPE_BIND_DISCORD:
-	case model.TASKTYPE_DAILY_PAY:
+	case model.TASKTYPE_DAILY_PAY, model.TASKTYPE_TRUMP_HEAD:
 		if req.Params == "" {
 			return &types.VerifyTaskResultResp{Finish: false}, nil
 		} else {

@@ -28,4 +28,6 @@ const (
 	ErrUserNotFound       Reason = 20007 // 用户不存在
 	ErrNftNotBelongToUser Reason = 20008 // NFT不属于用户
 	ErrInvalidApiKey      Reason = 20009 // 无效的api key
+	ErrRoleNotFound       Reason = 20010 // 角色不存在
+	ErrInvalidParam       Reason = 20011 // 无效的参数
 )

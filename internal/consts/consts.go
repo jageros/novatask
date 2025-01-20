@@ -22,4 +22,24 @@ const (
 	AssetType_Keys         AssetType = "keys"
 	AssetType_Castile      AssetType = "castile"
 	AssetType_Elite_Points AssetType = "elite_points"
+	AssetType_Property     AssetType = "property"
 )
+
+const (
+	RewardTypePoints   = 0 // 积分
+	RewardTypeProperty = 1 // 道具
+	RewardCastile      = 2 // 代币
+)
+
+func GetAssetType(rewardType int8) AssetType {
+	switch rewardType {
+	case RewardTypePoints:
+		return AssetType_Points
+	case RewardTypeProperty:
+		return AssetType_Property
+	case RewardCastile:
+		return AssetType_Castile
+	default:
+		return ""
+	}
+}

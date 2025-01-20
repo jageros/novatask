@@ -67,6 +67,11 @@ type GetTaskListResp struct {
 	Tasks []Task `json:"tasks"`
 }
 
+type GetTaskRewardReq struct {
+	ID     uint  `form:"id"`               // 任务ID
+	RoleId int64 `form:"role_id,optional"` // 游戏角色ID
+}
+
 type GetTaskRewardResp struct {
 	Points int `json:"points"` // 积分
 }
@@ -149,10 +154,6 @@ type Task struct {
 	HasFinishCount int    `json:"has_finish_count"` // 当前完成进度
 	TotalCount     int    `json:"total_count"`      // 总进度
 	FinishState    int8   `json:"finish_state"`     // 0:未完成 1:待校验 2:已完成未领取 3:已领取 4:不可参与
-}
-
-type TaskIdPath struct {
-	ID uint `path:"id"` // 任务ID
 }
 
 type UnStakeNftReq struct {

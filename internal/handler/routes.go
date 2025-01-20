@@ -172,7 +172,7 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 			{
 				// 领取任务奖励
 				Method:  http.MethodGet,
-				Path:    "/reward/:id",
+				Path:    "/reward",
 				Handler: task.GetTaskRewardHandler(serverCtx),
 			},
 			{

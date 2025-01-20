@@ -124,7 +124,7 @@ func (l *StakeSettleLogic) StakeSettle(date string) {
 			}
 
 			// 加资产
-			err = l.svcCtx.AddUserAssetWithSession(l.ctx, session, uid, consts.AssetType_Castile, reward, "nft软质押奖励", 0, 0, false)
+			err = l.svcCtx.AddUserAssetWithSession(l.ctx, session, uid, 0, consts.AssetType_Castile, "", reward, "nft软质押奖励", 0, 0, false)
 			return err
 		})
 
