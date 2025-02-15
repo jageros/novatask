@@ -1,4 +1,4 @@
-host ?= 192.168.20.101:3306
+host ?= 192.168.2.109:3306
 user ?= huangjie
 pwd ?= jMDqPQM^a6hsAR
 table ?=
