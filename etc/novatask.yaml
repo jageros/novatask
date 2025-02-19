@@ -19,7 +19,7 @@ Auth: # js-sdk鉴权相关配置
   AccessSecret: "Mj2G%szYe&$MP@ytNv8JktQN1n5^cPq%" # 鉴权token密钥
 
 MySql: # mysql相关配置
-  Addr: "192.168.20.101:3306" # mysql地址
+  Addr: "192.168.2.108:3306" # mysql地址
   User: "huangjie" # mysql用户
   Password: "jMDqPQM^a6hsAR" # mysql密码
   Database: "nova_home" # 数据库名
@@ -40,6 +40,10 @@ Earn:
   ClientId: "4d6269e3-8aac-4550-acf9-dc891caf20a8"
   ClientSecret: "GJpQ4TmX4p2VMY7U3XtExZQKYfibMv24"
   GameId: "c0deda99-bb15-47a2-a3be-f1fe2983cde2"
+
+AptosConf:
+  PrivateKey: "0xd5ff131abc602f96192d3d23531cf1577394f4997f4bffeb249fe605be688ad0"
+  IsTest: true
 
 EarnCorn:
   Spec: "" #"@every 5m"

@@ -18,7 +18,7 @@ var cronList = []func(context.Context, *svc.ServiceContext) cron.Job{
 	stake_settle.NewCron,
 }
 
-type Job struct {
+type Corns struct {
 	ctx    context.Context
 	cancel context.CancelFunc
 	svcCtx *svc.ServiceContext
@@ -29,8 +29,8 @@ type Spec interface {
 	Spec() string
 }
 
-// NewJob 创建定时器服务
-func NewJob(svcCtx *svc.ServiceContext) *Job {
+// NewCorns 创建定时器服务
+func newCorns(svcCtx *svc.ServiceContext) *Corns {
 	ctx, cancel := context.WithCancel(context.Background())
 	var err error
 	c := cron.New(cron.WithSeconds())
@@ -39,7 +39,7 @@ func NewJob(svcCtx *svc.ServiceContext) *Job {
 		if cs, ok := cr.(Spec); ok {
 			spec := cs.Spec()
 			if spec == "" {
-				logx.Errorw("cron job spec is empty")
+				logx.Errorw("cron Corns spec is empty")
 				continue
 			}
 			_, err = c.AddJob(spec, cr)
@@ -51,9 +51,9 @@ func NewJob(svcCtx *svc.ServiceContext) *Job {
 			c.Schedule(cs, cr)
 			continue
 		}
-		logx.Must(errors.New("cron job must implement either Spec or Schedule interface"))
+		logx.Must(errors.New("cron Corns must implement either Spec or Schedule interface"))
 	}
-	return &Job{
+	return &Corns{
 		ctx:    ctx,
 		cancel: cancel,
 		svcCtx: svcCtx,
@@ -61,14 +61,14 @@ func NewJob(svcCtx *svc.ServiceContext) *Job {
 	}
 }
 
-func (j *Job) Start() {
-	logx.Info("start cron job")
+func (j *Corns) Start() {
+	logx.Info("start cron Corns")
 	j.c.Start()
 }
 
-func (j *Job) Stop() {
-	logx.Info("stop cron job")
+func (j *Corns) Stop() {
+	logx.Info("stop cron Corns")
 	<-j.c.Stop().Done()
-	logx.Info("cron job stopped")
+	logx.Info("cron Corns stopped")
 	j.cancel()
 }
