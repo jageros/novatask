@@ -1,6 +1,6 @@
 module nova_task
 
-go 1.24
+go 1.24.0
 
 require (
 	github.com/aptos-labs/aptos-go-sdk v1.4.1
