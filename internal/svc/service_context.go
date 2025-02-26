@@ -47,6 +47,7 @@ type ServiceContext struct {
 	RoleModel               model.NhRoleModel
 	GamesPropertyModel      model.NhGamesPropertyLogsModel
 	AirdropModel            model.NhAirdropLogModel
+	PioneerRewardsModel     model.NhPioneerRewardsModel
 
 	ApiKeyCheck      rest.Middleware
 	AdminSecretCheck rest.Middleware
@@ -88,6 +89,7 @@ func NewServiceContext(c config.Config) *ServiceContext {
 		RoleModel:               model.NewNhRoleModel(dbConn),
 		GamesPropertyModel:      model.NewNhGamesPropertyLogsModel(dbConn),
 		AirdropModel:            model.NewNhAirdropLogModel(dbConn),
+		PioneerRewardsModel:     model.NewNhPioneerRewardsModel(dbConn),
 
 		ApiKeyCheck:      middleware.NewApiKeyCheckMiddleware(configModel).Handle,
 		AdminSecretCheck: middleware.NewAdminSecretCheckMiddleware(configModel).Handle,

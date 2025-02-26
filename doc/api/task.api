@@ -47,6 +47,10 @@ service novatask {
 	@doc "质押奖励发放列表"
 	@handler StakeRewardList
 	get /nft/stake_reward returns (StakeRewardList)
+
+	@doc "赛季奖励数据"
+	@handler PioneerReward
+	get /pioneer_reward returns (PioneerReward)
 }
 
 type GetTaskListReq {
@@ -154,5 +158,13 @@ type StakeReward {
 
 type StakeRewardList {
 	RewardList []StakeReward `json:"reward_list"`
+}
+
+type PioneerReward {
+	InGame     float64 `json:"in_game"` // 游戏代币
+	Stake      float64 `json:"stake"` // 挖矿代币
+	Ambassador float64 `json:"ambassador"` // 大使额外代币
+	NftBonus   float64 `json:"nft_bonus"` // nft 加成
+	Total      float64 `json:"total"` // 总额
 }
 
