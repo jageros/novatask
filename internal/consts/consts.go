@@ -13,6 +13,7 @@ const (
 	KgenApiKey            = "kgen_api_key"
 	AdminSecret           = "admin_secret"
 	NftHolderApiConf      = "nft_holder_api_conf"
+	TriballyApiKey        = "tribally_api_key"
 )
 
 type AssetType string

@@ -16,6 +16,7 @@ const (
 	ErrEncodePassword  Reason = 1003 // 密码加密错误
 	ErrGenerateUUid    Reason = 1004 // 生成uuid错误
 	ErrGenerateToken   Reason = 1005 // 生成token错误
+	ErrSystemConfig    Reason = 1006 // 系统配置错误
 
 	// ======= 业务层错误：20000~29999 =======
 	ErrUnknownLogicError  Reason = 20000 // 未知的业务错误
@@ -30,4 +31,5 @@ const (
 	ErrInvalidApiKey      Reason = 20009 // 无效的api key
 	ErrRoleNotFound       Reason = 20010 // 角色不存在
 	ErrInvalidParam       Reason = 20011 // 无效的参数
+	ErrNotBindRole        Reason = 20012 // 未绑定角色
 )

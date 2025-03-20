@@ -24,12 +24,24 @@ type (
 		GetApiKey(ctx context.Context, name string) (apiKey string, err error)
 		GetAdminSecret(ctx context.Context) (secret string, err error)
 		GetInviterId(ctx context.Context, name string) uint
+		GetTriballyApiKey(ctx context.Context) (apiKey string, err error)
 	}
 
 	customNhSystemConfigModel struct {
 		*defaultNhSystemConfigModel
 	}
 )
+
+func (m *customNhSystemConfigModel) GetTriballyApiKey(ctx context.Context) (apiKey string, err error) {
+	cf, err := m.FindOneByName(ctx, consts.TriballyApiKey)
+	if err != nil {
+		if !errors.Is(err, sqlx.ErrNotFound) {
+			return "", err
+		}
+		return "", nil
+	}
+	return cf.Value, nil
+}
 
 func (m *customNhSystemConfigModel) GetInviterId(ctx context.Context, name string) uint {
 	cf, err := m.FindOneByName(ctx, name)

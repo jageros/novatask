@@ -51,6 +51,10 @@ service novatask {
 	@doc "赛季奖励数据"
 	@handler PioneerReward
 	get /pioneer_reward returns (PioneerReward)
+
+	@doc "绑定Tribally账号"
+	@handler BindTribally
+	get /bind_tribally returns (BindTriballyReply)
 }
 
 type GetTaskListReq {
@@ -166,5 +170,9 @@ type PioneerReward {
 	Ambassador float64 `json:"ambassador"` // 大使额外代币
 	NftBonus   float64 `json:"nft_bonus"` // nft 加成
 	Total      float64 `json:"total"` // 总额
+}
+
+type BindTriballyReply {
+	AuthUrl string `json:"auth_url"` // 授权地址
 }
 
