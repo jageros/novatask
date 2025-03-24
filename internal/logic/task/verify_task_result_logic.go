@@ -10,6 +10,7 @@ import (
 	"nova_task/internal/model"
 	"nova_task/internal/pkg/aptos"
 	"nova_task/internal/pkg/errs"
+	"nova_task/internal/pkg/tribally"
 	"nova_task/internal/svc"
 	"nova_task/internal/types"
 	"time"
@@ -87,6 +88,15 @@ func (l *VerifyTaskResultLogic) VerifyTaskResult(req *types.VerifyTaskResultReq)
 	case model.TASKTYPE_AMBASSADOR_TASK:
 		if !l.svcCtx.IsAmbassador(l.ctx, uint(uid), 0) {
 			return &types.VerifyTaskResultResp{Finish: false}, nil
+		}
+	case model.TASKTYPE_BIND_TRIBALLY:
+		if req.Params == "" {
+			return &types.VerifyTaskResultResp{Finish: false}, nil
+		} else {
+			if err := tribally.VerifyTribally(req.Params); err != nil {
+				l.Errorw("verify tribally error", logx.Field("err", err), logx.Field("params", req.Params), logx.Field("uid", uid))
+				return &types.VerifyTaskResultResp{Finish: false}, nil
+			}
 		}
 	default:
 	}

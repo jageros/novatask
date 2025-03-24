@@ -23,6 +23,7 @@ const (
 	TASKTYPE_INVITE_USER     = 10 // 邀请任务
 	TASKTYPE_AMBASSADOR_TASK = 11 // 大使任务
 	TASKTYPE_TRUMP_HEAD      = 12 // trump_head
+	TASKTYPE_BIND_TRIBALLY   = 13 // 绑定TRIBALLY任务
 )
 
 type (
