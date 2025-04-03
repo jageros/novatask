@@ -13,10 +13,11 @@ import (
 
 type Config struct {
 	rest.RestConf
-	MySql MySqlConf
-	Redis redis.RedisConf
-	Cache cache.CacheConf
-	Auth  struct {
+	MySql  MySqlConf
+	GameDB MySqlConf
+	Redis  redis.RedisConf
+	Cache  cache.CacheConf
+	Auth   struct {
 		AccessSecret string
 		AccessExpire time.Duration `json:",default=168h"`
 	}
@@ -34,6 +35,7 @@ type Config struct {
 		PrivateKey string
 		IsTest     bool `json:",default=false"`
 	} `json:",optional"`
+	NovaToken string `json:",default=JInj73uK5gK5BG7I53h5PaEJH41tWwBT"`
 }
 
 type Cron struct {

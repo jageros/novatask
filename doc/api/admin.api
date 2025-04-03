@@ -29,6 +29,10 @@ service novatask {
 	@doc "根据地址修复质押"
 	@handler StakeByAddress
 	post /stake_by_address (StakeByAddressReq)
+
+	@doc "GameAction"
+	@handler GameAction
+	post /game_action (GameActionReq) returns (GameActionResp)
 }
 
 type EmailReward {
@@ -44,5 +48,16 @@ type StakeSettleReq {
 
 type StakeByAddressReq {
 	Address []string `json:"address"`
+}
+
+type GameActionReq {
+	RoleId int64  `json:"role_id"`
+	Action string `json:"action"`
+}
+
+type GameActionResp {
+	Ret  int         `json:"ret"`
+	Msg  string      `json:"msg"`
+	Data interface{} `json:"data"`
 }
 

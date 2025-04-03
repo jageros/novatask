@@ -69,6 +69,33 @@
         ]
       }
     },
+    "/gapi/admin/game_action": {
+      "post": {
+        "summary": "GameAction",
+        "operationId": "GameAction",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/GameActionResp"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/GameActionReq"
+            }
+          }
+        ],
+        "tags": [
+          "admin"
+        ]
+      }
+    },
     "/gapi/admin/nft_holder_update": {
       "get": {
         "summary": "NFT持有者更新",
@@ -434,6 +461,71 @@
         ],
         "consumes": [
           "multipart/form-data"
+        ]
+      }
+    },
+    "/gapi/stakepoint/v1/level": {
+      "get": {
+        "summary": "获取质押档位列表",
+        "operationId": "GetStakeLevelList",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/GetStakeLevelListResp"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "role_id",
+            "description": " 角色id",
+            "in": "query",
+            "required": true,
+            "type": "integer",
+            "format": "int64"
+          }
+        ],
+        "tags": [
+          "stakepoint"
+        ],
+        "consumes": [
+          "multipart/form-data"
+        ],
+        "security": [
+          {
+            "apiKey": []
+          }
+        ]
+      }
+    },
+    "/gapi/stakepoint/v1/stake": {
+      "post": {
+        "summary": "质押积分操作",
+        "operationId": "StakePoint",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {}
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/StakePointReq"
+            }
+          }
+        ],
+        "tags": [
+          "stakepoint"
+        ],
+        "security": [
+          {
+            "apiKey": []
+          }
         ]
       }
     },
@@ -946,6 +1038,44 @@
         "type"
       ]
     },
+    "GameActionReq": {
+      "type": "object",
+      "properties": {
+        "role_id": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "action": {
+          "type": "string"
+        }
+      },
+      "title": "GameActionReq",
+      "required": [
+        "role_id",
+        "action"
+      ]
+    },
+    "GameActionResp": {
+      "type": "object",
+      "properties": {
+        "ret": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "msg": {
+          "type": "string"
+        },
+        "data": {
+          "type": "object"
+        }
+      },
+      "title": "GameActionResp",
+      "required": [
+        "ret",
+        "msg",
+        "data"
+      ]
+    },
     "GetCommunityListResp": {
       "type": "object",
       "properties": {
@@ -972,6 +1102,50 @@
       "title": "GetNftListReq",
       "required": [
         "wallet_address"
+      ]
+    },
+    "GetStakeLevelListReq": {
+      "type": "object",
+      "properties": {
+        "role_id": {
+          "type": "integer",
+          "format": "int64",
+          "description": " 角色id"
+        }
+      },
+      "title": "GetStakeLevelListReq",
+      "required": [
+        "role_id"
+      ]
+    },
+    "GetStakeLevelListResp": {
+      "type": "object",
+      "properties": {
+        "state": {
+          "type": "integer",
+          "format": "int32",
+          "description": " 状态：1表示已开启，可质押， 0表示不可质押"
+        },
+        "staking": {
+          "$ref": "#/definitions/StakeLevel",
+          "description": " 质押中的档位信息"
+        },
+        "renew_level": {
+          "$ref": "#/definitions/StakeLevel",
+          "description": " 已续约的档位信息"
+        },
+        "levels": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/PointStakeLevel"
+          },
+          "description": " 档位列表"
+        }
+      },
+      "title": "GetStakeLevelListResp",
+      "required": [
+        "state",
+        "levels"
       ]
     },
     "GetTaskListReq": {
@@ -1141,6 +1315,49 @@
         "total"
       ]
     },
+    "PointStakeLevel": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "format": "int32",
+          "description": " 档位id"
+        },
+        "title": {
+          "type": "string",
+          "description": " 档位标题"
+        },
+        "level": {
+          "type": "integer",
+          "format": "int32",
+          "description": " 精灵等级"
+        },
+        "points": {
+          "type": "integer",
+          "format": "int32",
+          "description": " 积分数量"
+        },
+        "days": {
+          "type": "number",
+          "format": "double",
+          "description": " 质押天数"
+        },
+        "renew_days": {
+          "type": "number",
+          "format": "double",
+          "description": " 续期天数"
+        }
+      },
+      "title": "PointStakeLevel",
+      "required": [
+        "id",
+        "title",
+        "level",
+        "points",
+        "days",
+        "renew_days"
+      ]
+    },
     "Result": {
       "type": "object",
       "properties": {
@@ -1169,6 +1386,64 @@
         "address"
       ]
     },
+    "StakeLevel": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "title": {
+          "type": "string",
+          "description": " 档位标题"
+        },
+        "level": {
+          "type": "integer",
+          "format": "int32",
+          "description": " 精灵等级"
+        },
+        "points": {
+          "type": "integer",
+          "format": "int32",
+          "description": " 积分数量"
+        },
+        "days": {
+          "type": "number",
+          "format": "double",
+          "description": " 质押天数"
+        },
+        "renew_days": {
+          "type": "number",
+          "format": "double",
+          "description": " 续期天数"
+        },
+        "start_time": {
+          "type": "string",
+          "description": " 开始时间"
+        },
+        "end_time": {
+          "type": "string",
+          "description": " 结束时间"
+        },
+        "can_renew": {
+          "type": "boolean",
+          "format": "boolean",
+          "description": " 是否可续约"
+        }
+      },
+      "title": "StakeLevel",
+      "required": [
+        "id",
+        "title",
+        "level",
+        "points",
+        "days",
+        "renew_days",
+        "start_time",
+        "end_time",
+        "can_renew"
+      ]
+    },
     "StakeNftList": {
       "type": "object",
       "properties": {
@@ -1188,6 +1463,32 @@
       "title": "StakeNftList",
       "required": [
         "token_ids"
+      ]
+    },
+    "StakePointReq": {
+      "type": "object",
+      "properties": {
+        "role_id": {
+          "type": "integer",
+          "format": "int64",
+          "description": " 角色id"
+        },
+        "level_id": {
+          "type": "integer",
+          "format": "int32",
+          "description": " 档位id"
+        },
+        "action": {
+          "type": "integer",
+          "format": "int32",
+          "description": " 操作类型：1表示质押，2表示升级质押， 3表示续约"
+        }
+      },
+      "title": "StakePointReq",
+      "required": [
+        "role_id",
+        "level_id",
+        "action"
       ]
     },
     "StakeReward": {

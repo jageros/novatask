@@ -1,6 +1,6 @@
-host ?= 192.168.2.108:3306
-user ?= huangjie
-pwd ?= jMDqPQM^a6hsAR
+host ?= 192.168.2.184:3306
+user ?= root
+pwd ?= SLsl>2017409
 table ?=
 cache ?=
 database ?= "nova_home"
