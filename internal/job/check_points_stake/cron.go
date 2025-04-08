@@ -7,6 +7,7 @@ import (
 	"github.com/zeromicro/go-zero/core/logx"
 	"github.com/zeromicro/go-zero/core/stores/sqlx"
 	"nova_task/internal/consts"
+	"nova_task/internal/model"
 	"nova_task/internal/pkg/errs"
 	"nova_task/internal/svc"
 	"time"
@@ -48,6 +49,18 @@ func (c *Cron) Run() {
 			err = c.svcCtx.AddUserAssetWithSession(c.ctx, session, n.Uid, int64(n.RoleId), consts.AssetType_Points, "", decimal.NewFromInt(int64(n.Points)), "stake point overdue return", 0, 0, false)
 			if err != nil {
 				return err
+			}
+			_, err = c.svcCtx.StakePointsLogModel.WithSession(session).Insert(ctx, &model.NhStakePointsLog{
+				Uid:     n.Uid,
+				RoleId:  n.RoleId,
+				LevelId: n.LevelId,
+				Level:   n.Level,
+				Points:  -int(n.Points),
+				Action:  4,
+			})
+			if err != nil {
+				logx.Errorw("stake points log error", logx.Field("err", err), logx.Field("role_id", n.RoleId), logx.Field("uid", n.Uid), logx.Field("level_id", n.LevelId), logx.Field("action", 4))
+				return errs.New(errs.ErrDatabaseOperate, err)
 			}
 			_, err = c.svcCtx.GameAction(c.ctx, int64(n.RoleId), consts.GameActionStakePoints, map[string]any{
 				"level":       n.Level,

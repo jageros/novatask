@@ -141,6 +141,12 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 				Handler: stakepoint.GetStakeLevelListHandler(serverCtx),
 			},
 			{
+				// 积分质押日志列表
+				Method:  http.MethodGet,
+				Path:    "/log",
+				Handler: stakepoint.GetStakeLogListHandler(serverCtx),
+			},
+			{
 				// 质押积分操作
 				Method:  http.MethodPost,
 				Path:    "/stake",

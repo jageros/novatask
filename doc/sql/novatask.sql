@@ -122,3 +122,17 @@ CREATE TABLE `nh_stake_points`
     PRIMARY KEY (`id`),
     INDEX (`uid`, `role_id`, `level_id`, `status`)
 ) COMMENT ='积分质押表';
+
+CREATE TABLE `nh_stake_points_log`
+(
+    `id`         int(11) unsigned NOT NULL AUTO_INCREMENT,
+    `uid`        int unsigned     NOT NULL COMMENT '用户id',
+    `role_id`    bigint unsigned  NOT NULL COMMENT '角色id',
+    `level_id`   int(11) unsigned NOT NULL COMMENT '档位id',
+    `level`      int unsigned     NOT NULL COMMENT '档位',
+    `points`     int(11) NOT NULL DEFAULT 0 COMMENT '积分数量',
+    `action` tinyint unsigned NOT NULL DEFAULT 0 COMMENT '操作类型：1=质押，2=升级，3=续约，4=解除',
+    `created_at`  timestamp      NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+    PRIMARY KEY (`id`),
+    INDEX (`uid`, `role_id`)
+) COMMENT ='积分质押表';

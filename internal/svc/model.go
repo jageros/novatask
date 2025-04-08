@@ -43,6 +43,7 @@ type dbModel struct {
 
 	StakePointConfigModel model.NhStakeHomePointConfigModel
 	StakePointsModel      model.NhStakePointsModel
+	StakePointsLogModel   model.NhStakePointsLogModel
 }
 
 func newDBModel(dbConn, gameConn sqlx.SqlConn, configModel model.NhSystemConfigModel) *dbModel {
@@ -74,6 +75,7 @@ func newDBModel(dbConn, gameConn sqlx.SqlConn, configModel model.NhSystemConfigM
 		PioneerRewardsModel:     model.NewNhPioneerRewardsModel(dbConn),
 		StakePointConfigModel:   model.NewNhStakeHomePointConfigModel(dbConn),
 		StakePointsModel:        model.NewNhStakePointsModel(dbConn),
+		StakePointsLogModel:     model.NewNhStakePointsLogModel(dbConn),
 		GameServerNotifyModel:   model.NewNhGameServerNotifyModel(dbConn),
 		RequestServerLogModel:   model.NewNhRequestServerLogModel(dbConn),
 
