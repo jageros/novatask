@@ -52,6 +52,8 @@ func (l *GetStakeLevelListLogic) GetStakeLevelList(req *types.GetStakeLevelListR
 		ls = append(ls, types.PointStakeLevel{
 			Id:        int(lv.Id),
 			Title:     lv.Title,
+			ElfName:   lv.ElfName,
+			Rate:      lv.Rate.InexactFloat64(),
 			Level:     int(lv.Level),
 			Points:    int(lv.Points),
 			Days:      lv.Days.InexactFloat64(),

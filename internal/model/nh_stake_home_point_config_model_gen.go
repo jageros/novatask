@@ -48,6 +48,8 @@ type (
 		Status    int8            `db:"status"`     // 状态，0=正常，1=停用
 		CreatedAt time.Time       `db:"created_at"` // 创建时间
 		UpdatedAt time.Time       `db:"updated_at"` // 修改时间
+		ElfName   string          `db:"elf_name"`   // 精灵名称
+		Rate      decimal.Decimal `db:"rate"`       // 返利比率
 	}
 )
 
@@ -79,14 +81,14 @@ func (m *defaultNhStakeHomePointConfigModel) FindOne(ctx context.Context, id uin
 }
 
 func (m *defaultNhStakeHomePointConfigModel) Insert(ctx context.Context, data *NhStakeHomePointConfig) (sql.Result, error) {
-	query := fmt.Sprintf("insert into %s (%s) values (?, ?, ?, ?, ?, ?)", m.table, nhStakeHomePointConfigRowsExpectAutoSet)
-	ret, err := m.conn.ExecCtx(ctx, query, data.Title, data.Level, data.Points, data.Days, data.RenewDays, data.Status)
+	query := fmt.Sprintf("insert into %s (%s) values (?, ?, ?, ?, ?, ?, ?, ?)", m.table, nhStakeHomePointConfigRowsExpectAutoSet)
+	ret, err := m.conn.ExecCtx(ctx, query, data.Title, data.Level, data.Points, data.Days, data.RenewDays, data.Status, data.ElfName, data.Rate)
 	return ret, err
 }
 
 func (m *defaultNhStakeHomePointConfigModel) Update(ctx context.Context, data *NhStakeHomePointConfig) error {
 	query := fmt.Sprintf("update %s set %s where `id` = ?", m.table, nhStakeHomePointConfigRowsWithPlaceHolder)
-	_, err := m.conn.ExecCtx(ctx, query, data.Title, data.Level, data.Points, data.Days, data.RenewDays, data.Status, data.Id)
+	_, err := m.conn.ExecCtx(ctx, query, data.Title, data.Level, data.Points, data.Days, data.RenewDays, data.Status, data.ElfName, data.Rate, data.Id)
 	return err
 }
 

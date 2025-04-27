@@ -1425,6 +1425,10 @@
           "type": "string",
           "description": " 档位标题"
         },
+        "elf_name": {
+          "type": "string",
+          "description": " 精灵名称"
+        },
         "level": {
           "type": "integer",
           "format": "int32",
@@ -1444,16 +1448,23 @@
           "type": "number",
           "format": "double",
           "description": " 续期天数"
+        },
+        "rate": {
+          "type": "number",
+          "format": "double",
+          "description": " 返利比率"
         }
       },
       "title": "PointStakeLevel",
       "required": [
         "id",
         "title",
+        "elf_name",
         "level",
         "points",
         "days",
-        "renew_days"
+        "renew_days",
+        "rate"
       ]
     },
     "Result": {
