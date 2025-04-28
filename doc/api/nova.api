@@ -6,6 +6,7 @@ import "admin.api"
 import "game7.api"
 import "kgen.api"
 import "stakepoint.api"
+import "transfercastile.api"
 
 info (
 	desc:   "nova api"
