@@ -10,14 +10,15 @@ const (
 	ErrOverload      Reason = 10403 // 请求超载
 
 	// ======= 服务器内部错误：1000~9999 =======
-	ErrInternalServer  Reason = 1000 // 未知的服务器内部错误
-	ErrDatabaseOperate Reason = 1001 // 数据库错误
-	ErrRedisOperate    Reason = 1002 // redis错误
-	ErrEncodePassword  Reason = 1003 // 密码加密错误
-	ErrGenerateUUid    Reason = 1004 // 生成uuid错误
-	ErrGenerateToken   Reason = 1005 // 生成token错误
-	ErrSystemConfig    Reason = 1006 // 系统配置错误
-	GameServerError    Reason = 1007 // 游戏服务器错误
+	ErrInternalServer      Reason = 1000 // 未知的服务器内部错误
+	ErrDatabaseOperate     Reason = 1001 // 数据库错误
+	ErrRedisOperate        Reason = 1002 // redis错误
+	ErrEncodePassword      Reason = 1003 // 密码加密错误
+	ErrGenerateUUid        Reason = 1004 // 生成uuid错误
+	ErrGenerateToken       Reason = 1005 // 生成token错误
+	ErrSystemConfig        Reason = 1006 // 系统配置错误
+	GameServerError        Reason = 1007 // 游戏服务器错误
+	ErrOperationFrequently Reason = 1008 // 游戏服务器错误
 
 	// ======= 业务层错误：20000~29999 =======
 	ErrUnknownLogicError         Reason = 20000 // 未知的业务错误
