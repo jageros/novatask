@@ -32,6 +32,10 @@ const (
 	RewardCastile      = 2 // 代币
 )
 
+const (
+	FORMATDATETIME = "2006-01-02 15:04:05" // 日期时间
+)
+
 func GetAssetType(rewardType int8) AssetType {
 	switch rewardType {
 	case RewardTypePoints:

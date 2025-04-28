@@ -241,7 +241,9 @@ type Task struct {
 }
 
 type TransferCastileToGameListReq struct {
-	RoleID int64 `json:"role_id,optional"` // 角色id
+	RoleID int64 `json:"role_id,optional"`                        // 角色id
+	Page   int   `form:"page,range=[1:],optional,default=1"`      // 页码
+	Size   int   `form:"size,range=[10:100],optional,default=10"` // 每页数量
 }
 
 type TransferCastileToGameListResp struct {
@@ -255,10 +257,11 @@ type TransferCastileToGameReq struct {
 }
 
 type TransferCastileToGameResp struct {
-	Id     int   `json:"id"`      // id
-	RoleID int64 `json:"role_id"` // 角色id
-	Amount int64 `json:"amount"`  // 数量
-	Status int64 `json:"status"`  // 状态
+	Id        int    `json:"id"`         // id
+	RoleID    int64  `json:"role_id"`    // 角色id
+	Amount    int64  `json:"amount"`     // 数量
+	Status    int64  `json:"status"`     // 状态
+	CreatedAt string `json:"created_at"` // 创建时间
 }
 
 type UnStakeNftReq struct {

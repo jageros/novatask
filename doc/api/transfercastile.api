@@ -12,7 +12,7 @@ service novatask {
 
 	@doc "获取提取castile到游戏的记录"
 	@handler TransferCastileToGameList
-	post /list (TransferCastileToGameListReq) returns (TransferCastileToGameResp)
+	post /list (TransferCastileToGameListReq) returns (TransferCastileToGameListResp)
 }
 
 type TransferCastileToGameReq {
@@ -22,13 +22,16 @@ type TransferCastileToGameReq {
 
 type TransferCastileToGameListReq {
 	RoleID int64 `json:"role_id,optional"` // 角色id
+	Page   int   `form:"page,range=[1:],optional,default=1"` // 页码
+	Size   int   `form:"size,range=[10:100],optional,default=10"` // 每页数量
 }
 
 type TransferCastileToGameResp {
-	Id     int   `json:"id"` // id
-	RoleID int64 `json:"role_id"` // 角色id
-	Amount int64 `json:"amount"` // 数量
-	Status int64 `json:"status"` // 状态
+	Id        int    `json:"id"` // id
+	RoleID    int64  `json:"role_id"` // 角色id
+	Amount    int64  `json:"amount"` // 数量
+	Status    int64  `json:"status"` // 状态
+	CreatedAt string `json:"created_at"` // 创建时间
 }
 
 type TransferCastileToGameListResp {

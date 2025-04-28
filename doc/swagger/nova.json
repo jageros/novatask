@@ -903,7 +903,7 @@
           "200": {
             "description": "A successful response.",
             "schema": {
-              "$ref": "#/definitions/TransferCastileToGameResp"
+              "$ref": "#/definitions/TransferCastileToGameListResp"
             }
           }
         },
@@ -919,6 +919,9 @@
         ],
         "tags": [
           "transfercastile"
+        ],
+        "consumes": [
+          "multipart/form-data"
         ],
         "security": [
           {
@@ -1930,6 +1933,20 @@
           "type": "integer",
           "format": "int64",
           "description": " 角色id"
+        },
+        "page": {
+          "type": "integer",
+          "format": "int32",
+          "default": "1",
+          "description": " 页码"
+        },
+        "size": {
+          "type": "integer",
+          "format": "int32",
+          "default": "10",
+          "description": " 每页数量",
+          "maximum": 100,
+          "minimum": 10
         }
       },
       "title": "TransferCastileToGameListReq"
@@ -1998,6 +2015,10 @@
           "type": "integer",
           "format": "int64",
           "description": " 状态"
+        },
+        "created_at": {
+          "type": "string",
+          "description": " 创建时间"
         }
       },
       "title": "TransferCastileToGameResp",
@@ -2005,7 +2026,8 @@
         "id",
         "role_id",
         "amount",
-        "status"
+        "status",
+        "created_at"
       ]
     },
     "UnStakeNftReq": {
