@@ -240,6 +240,12 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 	server.AddRoutes(
 		[]rest.Route{
 			{
+				// 查询castile代币余额
+				Method:  http.MethodPost,
+				Path:    "/getBalance",
+				Handler: transfercastile.GetCastileBalanceHandler(serverCtx),
+			},
+			{
 				// 获取提取castile到游戏的记录
 				Method:  http.MethodPost,
 				Path:    "/list",

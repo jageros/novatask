@@ -13,6 +13,10 @@ service novatask {
 	@doc "获取提取castile到游戏的记录"
 	@handler TransferCastileToGameList
 	post /list (TransferCastileToGameListReq) returns (TransferCastileToGameListResp)
+
+	@doc "查询castile代币余额"
+	@handler GetCastileBalance
+	post /getBalance returns (UserCastileBalanceResp)
 }
 
 type TransferCastileToGameReq {
@@ -37,5 +41,10 @@ type TransferCastileToGameResp {
 type TransferCastileToGameListResp {
 	Total int                         `json:"total"` // 总数
 	List  []TransferCastileToGameResp `json:"list"` // 列表
+}
+
+type UserCastileBalanceResp {
+	TotalCastile   int `json:total_castile` //总数
+	TransferAmount int `json:transfer_amount` //已转回游戏内的数量
 }
 
