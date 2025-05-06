@@ -47,6 +47,9 @@ type dbModel struct {
 
 	CastileTokenModel    model.NhCastileTokenModel
 	CastileTokenLogModel model.NhCastileTokenLogModel
+
+	TriballyUserModel model.NhTriballyUserModel
+	GlobalDataModel   model.NhGlobalDataModel
 }
 
 func newDBModel(dbConn, gameConn sqlx.SqlConn, configModel model.NhSystemConfigModel) *dbModel {
@@ -88,5 +91,8 @@ func newDBModel(dbConn, gameConn sqlx.SqlConn, configModel model.NhSystemConfigM
 
 		CastileTokenModel:    model.NewNhCastileTokenModel(dbConn),
 		CastileTokenLogModel: model.NewNhCastileTokenLogModel(dbConn),
+
+		TriballyUserModel: model.NewNhTriballyUserModel(dbConn),
+		GlobalDataModel:   model.NewNhGlobalDataModel(dbConn),
 	}
 }

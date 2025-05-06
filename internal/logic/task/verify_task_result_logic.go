@@ -92,10 +92,26 @@ func (l *VerifyTaskResultLogic) VerifyTaskResult(req *types.VerifyTaskResultReq)
 	case model.TASKTYPE_BIND_TRIBALLY:
 		if req.Params == "" {
 			return &types.VerifyTaskResultResp{Finish: false}, nil
-		} else {
-			if err := tribally.VerifyTribally(req.Params); err != nil {
-				l.Errorw("verify tribally error", logx.Field("err", err), logx.Field("params", req.Params), logx.Field("uid", uid))
-				return &types.VerifyTaskResultResp{Finish: false}, nil
+		}
+		if err := tribally.VerifyTribally(req.Params); err != nil {
+			l.Errorw("verify tribally error", logx.Field("err", err), logx.Field("params", req.Params), logx.Field("uid", uid))
+			return &types.VerifyTaskResultResp{Finish: false}, nil
+		}
+		_, err = l.svcCtx.TriballyUserModel.FindOneByUid(l.ctx, uint(uid))
+		if err != nil {
+			if errors.Is(err, model.ErrNotFound) {
+				// TriballyUser表中不存在此用户，插入
+				_, err = l.svcCtx.TriballyUserModel.Insert(l.ctx, &model.NhTriballyUser{
+					Uid:     uint(uid),
+					Chapter: -1,
+				})
+				if err != nil {
+					l.Errorw("insert tribally user error", logx.Field("err", err), logx.Field("uid", uid))
+					return nil, errs.New(errs.ErrDatabaseOperate, err)
+				}
+			} else {
+				l.Errorw("find tribally user error", logx.Field("err", err), logx.Field("uid", uid))
+				return nil, errs.New(errs.ErrDatabaseOperate, err)
 			}
 		}
 	default:

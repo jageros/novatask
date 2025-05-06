@@ -2,9 +2,9 @@ package transfercastile
 
 import (
 	"context"
-	"nova_task/internal/consts"
 	"nova_task/internal/pkg/errs"
 	"nova_task/internal/pkg/utils"
+	"time"
 
 	"nova_task/internal/svc"
 	"nova_task/internal/types"
@@ -42,7 +42,7 @@ func (l *TransferCastileToGameListLogic) TransferCastileToGameList(req *types.Tr
 			RoleID:    int64(ll.RoleId),
 			Amount:    int64(ll.Amount),
 			Status:    int64(ll.CallbackStatus),
-			CreatedAt: ll.CreatedAt.Format(consts.FORMATDATETIME),
+			CreatedAt: ll.CreatedAt.Format(time.DateTime),
 		})
 	}
 	return &types.TransferCastileToGameListResp{

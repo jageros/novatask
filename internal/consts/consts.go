@@ -14,6 +14,7 @@ const (
 	AdminSecret           = "admin_secret"
 	NftHolderApiConf      = "nft_holder_api_conf"
 	TriballyApiKey        = "tribally_api_key"
+	TriballyReportTime    = "tribally_report_time"
 )
 
 type AssetType string
@@ -30,10 +31,6 @@ const (
 	RewardTypePoints   = 0 // 积分
 	RewardTypeProperty = 1 // 道具
 	RewardCastile      = 2 // 代币
-)
-
-const (
-	FORMATDATETIME = "2006-01-02 15:04:05" // 日期时间
 )
 
 func GetAssetType(rewardType int8) AssetType {

@@ -19,6 +19,7 @@ var cronList = []func(context.Context, *svc.ServiceContext) cron.Job{
 	stake_settle.NewCron,
 	//game_notify.NewCron,
 	check_points_stake.NewCron,
+	//tribally_report.NewCron,
 }
 
 type Corns struct {

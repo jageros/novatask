@@ -170,3 +170,27 @@ CREATE TABLE `nh_castile_token_log`
     KEY `uid` (`uid`) USING BTREE,
     KEY `role_id` (`role_id`) USING BTREE
 ) COMMENT ='CASTILE代币提取记录表';
+
+CREATE TABLE `nh_tribally_user`
+(
+    `id`         int(11) unsigned NOT NULL AUTO_INCREMENT,
+    `uid`        int unsigned     NOT NULL COMMENT '用户id',
+    `chapter` int NOT NULL DEFAULT 0 COMMENT '章节',
+    `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+    `updated_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '修改时间',
+    PRIMARY KEY (`id`),
+    UNIQUE KEY (`uid`),
+    INDEX (`chapter`)
+) COMMENT ='Tribally平台绑定表';
+
+CREATE TABLE `nh_global_data`
+(
+    `id`         int(11) unsigned NOT NULL AUTO_INCREMENT,
+    `key`        varchar(128)     NOT NULL COMMENT 'key',
+    `value`      varchar(128)     NOT NULL DEFAULT '' COMMENT 'value',
+    `remark`     varchar(256)     NOT NULL DEFAULT '' COMMENT '备注',
+    `created_at` timestamp        NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+    `updated_at` timestamp        NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '修改时间',
+    PRIMARY KEY (`id`),
+    UNIQUE KEY (`key`)
+) COMMENT ='nova_task全局数据';
