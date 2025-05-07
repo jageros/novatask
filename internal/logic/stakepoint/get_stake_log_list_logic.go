@@ -28,7 +28,7 @@ func NewGetStakeLogListLogic(ctx context.Context, svcCtx *svc.ServiceContext) *G
 
 func (l *GetStakeLogListLogic) GetStakeLogList(req *types.GetStakeLogListReq) (resp *types.GetStakeLogListResp, err error) {
 	uid := utils.GetUidUint(l.ctx)
-	ls, err := l.svcCtx.StakePointsLogModel.List(l.ctx, uid, req.RoleID, req.Page, req.Size)
+	ls, total, err := l.svcCtx.StakePointsLogModel.List(l.ctx, uid, req.RoleID, req.Page, req.Size)
 	if err != nil {
 		l.Errorw("get stake log list failed", logx.Field("err", err), logx.Field("uid", uid))
 		return nil, errs.New(errs.ErrDatabaseOperate, err)
@@ -47,6 +47,6 @@ func (l *GetStakeLogListLogic) GetStakeLogList(req *types.GetStakeLogListReq) (r
 	}
 	return &types.GetStakeLogListResp{
 		List:  lss,
-		Total: len(lss),
+		Total: int(total),
 	}, nil
 }

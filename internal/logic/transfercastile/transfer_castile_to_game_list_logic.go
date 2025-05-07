@@ -30,7 +30,7 @@ func NewTransferCastileToGameListLogic(ctx context.Context, svcCtx *svc.ServiceC
 func (l *TransferCastileToGameListLogic) TransferCastileToGameList(req *types.TransferCastileToGameListReq) (resp *types.TransferCastileToGameListResp, err error) {
 
 	uid := utils.GetUidUint(l.ctx)
-	ls, err := l.svcCtx.CastileTokenLogModel.List(l.ctx, uid, uint64(req.RoleID), req.Page, req.Size)
+	ls, count, err := l.svcCtx.CastileTokenLogModel.List(l.ctx, uid, uint64(req.RoleID), req.Page, req.Size)
 	if err != nil {
 		l.Errorw("get castile log list failed", logx.Field("err", err), logx.Field("uid", uid))
 		return nil, errs.New(errs.ErrDatabaseOperate, err)
@@ -47,6 +47,6 @@ func (l *TransferCastileToGameListLogic) TransferCastileToGameList(req *types.Tr
 	}
 	return &types.TransferCastileToGameListResp{
 		List:  lss,
-		Total: len(lss),
+		Total: int(count),
 	}, nil
 }

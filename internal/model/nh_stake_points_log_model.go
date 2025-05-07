@@ -15,7 +15,7 @@ type (
 	NhStakePointsLogModel interface {
 		nhStakePointsLogModel
 		WithSession(session sqlx.Session) NhStakePointsLogModel
-		List(ctx context.Context, uid uint, roleId uint64, page, pageSize int) ([]*NhStakePointsLog, error)
+		List(ctx context.Context, uid uint, roleId uint64, page, pageSize int) ([]*NhStakePointsLog, int64, error)
 	}
 
 	customNhStakePointsLogModel struct {
@@ -23,22 +23,37 @@ type (
 	}
 )
 
-func (m *customNhStakePointsLogModel) List(ctx context.Context, uid uint, roleId uint64, page, pageSize int) ([]*NhStakePointsLog, error) {
+func (m *customNhStakePointsLogModel) List(ctx context.Context, uid uint, roleId uint64, page, pageSize int) ([]*NhStakePointsLog, int64, error) {
 	var query string
-	var result []*NhStakePointsLog
-	var err error
+	var args = []any{uid}
 	if roleId == 0 {
-		query = fmt.Sprintf("select %s from %s where uid = ? order by id desc limit ?, ?", nhStakePointsLogRows, m.table)
-		err = m.conn.QueryRowsCtx(ctx, &result, query, uid, (page-1)*pageSize, pageSize)
+		query = "select %s from %s where uid = ?"
 	} else {
-		query = fmt.Sprintf("select %s from %s where uid = ? and role_id = ? order by id desc limit ?, ?", nhStakePointsLogRows, m.table)
-		err = m.conn.QueryRowsCtx(ctx, &result, query, uid, roleId, (page-1)*pageSize, pageSize)
+		query = "select %s from %s where uid = ? and role_id = ?"
+		args = append(args, roleId)
+	}
+	var err error
+	var count int64
+	var result []*NhStakePointsLog
+	err = m.conn.QueryRowCtx(ctx, &count, fmt.Sprintf(query, "count(*) as count", m.table), args...)
+	if err != nil {
+		return nil, 0, err
 	}
 
-	if err != nil && !errors.Is(err, sqlx.ErrNotFound) {
-		return nil, err
+	offset := (page - 1) * pageSize
+	if offset >= int(count) {
+		return result, count, nil
 	}
-	return result, nil
+
+	query += " order by id desc limit ?, ?"
+	args = append(args, offset, pageSize)
+
+	err = m.conn.QueryRowsCtx(ctx, &result, query, args...)
+
+	if err != nil && !errors.Is(err, sqlx.ErrNotFound) {
+		return nil, count, err
+	}
+	return result, count, nil
 }
 
 // NewNhStakePointsLogModel returns a model for the database table.
