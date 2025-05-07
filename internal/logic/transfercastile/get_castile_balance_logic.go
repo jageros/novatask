@@ -44,6 +44,7 @@ func (l *GetCastileBalanceLogic) GetCastileBalance() (resp *types.UserCastileBal
 	res := &types.UserCastileBalanceResp{
 		TotalCastile:   0,
 		TransferAmount: 0,
+		TotalBalance:   0,
 	}
 
 	cToken, err := l.svcCtx.CastileTokenModel.FindOneByEmail(l.ctx, u.Email)
@@ -57,5 +58,6 @@ func (l *GetCastileBalanceLogic) GetCastileBalance() (resp *types.UserCastileBal
 	return &types.UserCastileBalanceResp{
 		TotalCastile:   int(cToken.Total),
 		TransferAmount: int(cToken.Transfer),
+		TotalBalance:   int(cToken.Total) - int(cToken.Transfer),
 	}, nil
 }

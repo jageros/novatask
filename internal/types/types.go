@@ -279,6 +279,7 @@ type UnlockChapterReq struct {
 type UserCastileBalanceResp struct {
 	TotalCastile   int `json:total_castile`   //总数
 	TransferAmount int `json:transfer_amount` //已转回游戏内的数量
+	TotalBalance   int `json:total_balance`   //castile当前余额
 }
 
 type UserNft struct {
