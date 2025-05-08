@@ -175,9 +175,10 @@ CREATE TABLE `nh_tribally_user`
 (
     `id`         int(11) unsigned NOT NULL AUTO_INCREMENT,
     `uid`        int unsigned     NOT NULL COMMENT '用户id',
-    `chapter` int NOT NULL DEFAULT 0 COMMENT '章节',
-    `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
-    `updated_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '修改时间',
+    `email`      varchar(80)      NOT NULL COMMENT '邮箱',
+    `chapter`    int              NOT NULL DEFAULT 0 COMMENT '章节',
+    `created_at` timestamp        NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+    `updated_at` timestamp        NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '修改时间',
     PRIMARY KEY (`id`),
     UNIQUE KEY (`uid`),
     INDEX (`chapter`)
