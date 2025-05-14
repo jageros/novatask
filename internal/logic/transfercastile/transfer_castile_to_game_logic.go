@@ -105,7 +105,7 @@ func (l *TransferCastileToGameLogic) TransferCastileToGame(req *types.TransferCa
 
 	itemList := []map[string]any{
 		{
-			"itemId":    2013,
+			"itemId":    2018,
 			"itemCount": uint(req.Amount),
 		},
 	}
