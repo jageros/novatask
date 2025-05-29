@@ -164,11 +164,12 @@ type StakeLevel struct {
 	Id        int     `json:"id"`
 	Title     string  `json:"title"`      // 档位标题
 	Level     int     `json:"level"`      // 精灵等级
+	ElfName   string  `json:"elf_name"`   // 精灵名称
 	Points    int     `json:"points"`     // 积分数量
 	Days      float64 `json:"days"`       // 质押天数
 	RenewDays float64 `json:"renew_days"` // 续期天数
-	StartTime string  `json:"start_time"` // 开始时间
-	EndTime   string  `json:"end_time"`   // 结束时间
+	StartTime int64   `json:"start_time"` // 开始时间
+	EndTime   int64   `json:"end_time"`   // 结束时间
 	CanRenew  bool    `json:"can_renew"`  // 是否可续约
 }
 
